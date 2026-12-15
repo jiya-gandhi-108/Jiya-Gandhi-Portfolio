@@ -62,7 +62,9 @@ export default function ProjectDetail() {
             </div>
 
             <ClipReveal className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-line bg-graphite">
-              {project.image_url ? (
+              {project.video_url ? (
+                <video src={project.video_url} poster={project.poster_url} autoPlay muted loop playsInline controls aria-label={`Screen recording of ${project.title}`} className="aspect-video w-full bg-black object-contain" />
+              ) : project.image_url ? (
                 <img src={project.image_url} onError={onImgError(project)} alt={project.title} style={{ objectPosition: project.image_position || 'top' }} className="aspect-[4/3] w-full object-cover" />
               ) : (
                 <div className="grid aspect-[4/3] place-items-center"><span className="font-display text-7xl font-900 text-line">{initials(project.title)}</span></div>

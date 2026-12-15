@@ -58,7 +58,7 @@ export default function Portfolio() {
       <Nav profile={profile} />
       <main>
         <Hero profile={profile} started={revealDone} />
-        <About text={pitch} tldr={profile.tldr} />
+        <About text={pitch} />
         <Projects projects={featuredProjects} />
         <Process />
         <ChatbotsSection projects={chatbotProjects} />

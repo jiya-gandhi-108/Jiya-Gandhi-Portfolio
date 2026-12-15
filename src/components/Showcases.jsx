@@ -84,7 +84,7 @@ export function ExplorationsSection({ projects = [] }) {
       <MaskHeading text="UI/UX explorations" accent={[1]} />
       <FadeUp><p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink/70">Interaction-heavy sites, recorded live.</p></FadeUp>
       <div className="mt-10">
-        <Carousel label="UI/UX explorations" arrowTop="40%" items={projects} render={(p) => (
+        <Carousel label="UI/UX explorations" outside arrowTop="min(22vw, 300px)" items={projects} render={(p) => (
           <article>
             <div className="relative overflow-hidden rounded-2xl border border-line">
               <Video p={p} />

@@ -33,7 +33,7 @@ export const profile = {
 
 // The pitch, shown as the scroll-highlight paragraph under the hero.
 export const pitch =
-  'Hand me a messy, repetitive process. I map it, build the backend, wire up the APIs and ship an automation your team actually uses. Three-plus years, fifteen-plus client builds, and a voice agent that screens candidates on its own. That’s the pitch, no cap.'
+  'Hand me a messy, repetitive process. I map it, build the backend, wire up the APIs and ship an automation your team actually uses.'
 
 // Skills grouped for the Stack section. Icon names are resolved in Skills.jsx.
 // Skills & stack (matches the CV's Core Skills).
