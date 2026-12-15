@@ -222,6 +222,24 @@ export const featuredProjects = projects
   .filter((p) => p.featured)
   .sort((a, b) => (a.featured_order ?? 99) - (b.featured_order ?? 99))
 
+// Which projects show in which section (ids from projects.json, in display order)
+const pick = (ids) => ids.map((id) => projects.find((p) => String(p.id).startsWith(id))).filter(Boolean)
+// AI chatbots carousel
+export const chatbotProjects = pick(['whatsapp-ai-chatbot', 'gd-website-chatbot'])
+// UI/UX explorations carousel: projects with a `video_url`
+export const explorationProjects = pick(['jiya-travel-website', 'aarna-real-estate'])
+// My coding world: the ones not shown in the sections above (keep it to 5-6)
+export const worldProjects = pick(['e40d481d', '1ec45006', '8d1e13bd', '88a77dcb', 'kukje-overseas-website', 'neobrutalism-portfolio'])
+// All projects grid: the first 3 show by default, the rest after "Show all projects". Mixed tags on purpose.
+export const allProjectsOrder = pick([
+  'resolveai', '8d1e13bd', 'whatsapp-ai-chatbot',
+  'a67bb871', 'jiya-travel-website', 'gd-admin-dashboard',
+  '88a77dcb', '1e75e24a', 'neobrutalism-portfolio',
+  'kukje-admin-dashboard', 'gd-website-chatbot', 'aarna-real-estate',
+  'e40d481d', 'kukje-overseas-website', 'dd36321d',
+  '99c8903d', 'rightland-india', '1ec45006', '4a63acaa',
+])
+
 export const getProjectById = (id) => projects.find((p) => String(p.id) === String(id)) || null
 export const getExperienceById = (id) => experience.find((e) => String(e.id) === String(id)) || null
 

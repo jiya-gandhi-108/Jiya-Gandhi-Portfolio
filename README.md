@@ -50,7 +50,9 @@ Everything is hardcoded — edit, commit, and redeploy:
 
 - Every project has a `label` (the tag shown on its image) and a `category` (`ai`, `dashboards` or `websites`, used for ordering)
   (labels live in `categories` in `src/lib/data.js`). The label shows as a tag on every project image.
-- `category_order` sets the order within a category in My Coding World (non-featured projects come first).
+- Which projects go in AI chatbots, UI/UX explorations, My Coding World and All projects is set by the
+  id lists in `src/lib/data.js` (`chatbotProjects`, `explorationProjects`, `worldProjects`, `allProjectsOrder`).
+- UI/UX exploration slides play `video_url` (poster: `poster_url`), files in `public/videos/`.
 - `featured: true` + `featured_order` decide "Stuff I've shipped" and its order.
 - `image_position` (CSS object-position) and `image_fallback` (used if `image_url` fails) are optional.
 - Images for live sites load straight from the live site. Rightland India and Kukje Overseas use a
