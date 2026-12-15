@@ -3,23 +3,17 @@ import { Link } from 'react-router-dom'
 import { onImgError } from '../lib/data'
 
 // "Projects woven build by build": one lime route across a dark map, a stop for each kind of work,
-// and polaroids of real projects pinned along the way. Stops link to My Coding World,
+// and polaroids of real projects pinned along the way. Stops link to the matching section,
 // polaroids open the project.
 // [label, desktop x%, y%, section anchor, polaroid project id | null, polaroid [x%, y%, rotation]]
 const STOPS = [
-  ['AI Automation', 8, 33, '#archive', '1e75e24a-a587-46d2-84dc-1a1d47b9254d', [3, 7, -5]],
-  ['n8n Workflows', 20, 24, '#archive'],
-  ['Voice Agents', 31, 13, '#archive', 'a67bb871-153d-4c0d-93cf-356193233e83', [34, 5, 4]],
-  ['Python', 41, 33, '#skills'],
-  ['FastAPI', 50, 22, '#skills'],
-  ['Computer Vision', 54, 42, '#skills'],
-  ['Conversational AI', 64, 30, '#archive', 'resolveai', [52, 47, -3]],
-  ['Chatbots', 74, 13, '#archive', 'whatsapp-ai-chatbot', [77, 4, 5]],
-  ['Websites', 89, 30, '#archive'],
-  ['E-commerce', 78, 58, '#archive', '88a77dcb-2bfe-4d10-8d78-5caca3e120d5', [86, 44, -4]],
-  ['Admin Dashboards', 91, 86, '#archive', 'gd-admin-dashboard', [64, 66, 3]],
+  ['Voice Agents', 12, 34, '#work', 'a67bb871-153d-4c0d-93cf-356193233e83', [5, 6, -5]],
+  ['RAG Chatbots', 32, 18, '#chatbots', 'whatsapp-ai-chatbot', [35, 28, 4]],
+  ['n8n Workflows', 50, 40, '#chatbots', 'gd-website-chatbot', [53, 4, -3]],
+  ['Dashboards', 68, 30, '#all-projects', 'gd-admin-dashboard', [72, 2, 5]],
+  ['E-commerce Websites', 88, 52, '#all-projects', '88a77dcb-2bfe-4d10-8d78-5caca3e120d5', [80, 62, -4]],
 ]
-const LEFT_LABEL = new Set(['Voice Agents'])
+const LEFT_LABEL = new Set()
 
 function pathThrough(P, W) {
   const all = [[-30, P[0][1] - 40], ...P, [W + 30, P[P.length - 1][1] - 10]]
@@ -100,7 +94,7 @@ export default function WorkRoute({ projects = [] }) {
         <div className="wr-h wrap">
           <h2>Projects <em>woven</em> build by build.</h2>
           <p className="wr-k">What I build · What I&apos;m building next</p>
-          <p className="wr-s">AI automation, Python, computer vision, voice agents, websites and admin dashboards. One long route, stitched together project by project.</p>
+          <p className="wr-s">Voice agents, RAG chatbots, n8n workflows, dashboards and e-commerce websites. One long route, stitched together project by project.</p>
         </div>
       </div>
     </section>

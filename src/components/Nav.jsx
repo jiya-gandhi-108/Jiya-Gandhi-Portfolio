@@ -14,11 +14,14 @@ const links = [
 const mobileLinks = [
   { href: '/#top', label: 'Home' },
   { href: '/#work', label: "Projects I've delivered" },
-  { href: '/#archive', label: 'My coding world' },
   { href: '/#process', label: 'How I work' },
+  { href: '/#chatbots', label: 'AI chatbots' },
+  { href: '/#explorations', label: 'UI/UX explorations' },
+  { href: '/#archive', label: 'My coding world' },
+  { href: '/#all-projects', label: 'All projects' },
   { href: '/#principles', label: 'How I think' },
-  { href: '/#experience', label: 'Journey' },
   { href: '/#skills', label: 'Stack' },
+  { href: '/#experience', label: 'Journey' },
   { href: '/#hire', label: 'Need something built?' },
   { href: '/#contact', label: 'Contact' },
 ]

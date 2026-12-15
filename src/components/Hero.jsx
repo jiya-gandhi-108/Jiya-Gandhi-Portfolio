@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDownRight, Download, MapPin } from 'lucide-react'
+import { ArrowDownRight, Download, Github, Linkedin, MapPin } from 'lucide-react'
 
 const EASE = [0.2, 0.7, 0.1, 1]
 const STATS_H = 118 // height the '15+ / location' block opens up to (desktop)
@@ -43,6 +43,17 @@ function useFitText(boxRef, measureRef, ratio, deps = []) {
     return () => ro.disconnect()
   }, deps) // eslint-disable-line react-hooks/exhaustive-deps
   return size
+}
+
+// minimal GitHub / LinkedIn links
+function Socials({ profile, tab, className = '' }) {
+  const cls = 'grid h-11 w-11 place-items-center rounded-full border border-ink/20 bg-bg/70 text-ink/80 transition-colors hover:border-accent hover:text-accent'
+  return (
+    <div className={`flex items-center gap-2 ${className}`}>
+      {profile.github_url && <a href={profile.github_url} target="_blank" rel="noreferrer" tabIndex={tab} aria-label="GitHub" className={cls}><Github size={17} /></a>}
+      {profile.linkedin_url && <a href={profile.linkedin_url} target="_blank" rel="noreferrer" tabIndex={tab} aria-label="LinkedIn" className={cls}><Linkedin size={17} /></a>}
+    </div>
+  )
 }
 
 const nameCls = 'block select-none whitespace-nowrap font-display font-900 uppercase leading-[0.8] tracking-[-0.045em]'
@@ -195,6 +206,7 @@ export default function Hero({ profile, started }) {
           <div className={`mt-6 flex gap-3 ${swap ? 'invisible' : 'pointer-events-auto'}`}>
             <a href="#work" tabIndex={swap ? -1 : undefined} className="btn-primary">See my work <ArrowDownRight size={16} /></a>
             {profile.resume_url && <a href={profile.resume_url} tabIndex={swap ? -1 : undefined} download className="btn-ghost bg-bg/70"><Download size={15} /> Resume</a>}
+            <Socials profile={profile} tab={swap ? -1 : undefined} />
           </div>
         </motion.div>
       </>
@@ -250,6 +262,8 @@ export default function Hero({ profile, started }) {
             style={{ left: mImgLeft, top: mImgTop, x: '-50%', scale: mImgScale }}
             className="absolute z-10 h-[54%] w-auto max-w-none origin-top"
           />
+
+          <Socials profile={profile} className="absolute right-4 top-[42%] z-30 flex-col" />
 
           {/* bottom column: roles (open up), headline, 15+ (opens up), buttons */}
           <div className="absolute inset-x-5 bottom-5 z-20 sm:inset-x-8">

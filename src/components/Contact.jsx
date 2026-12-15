@@ -17,7 +17,7 @@ export default function Contact({ profile }) {
           Let&apos;s <span className="text-accent">build</span>
         </motion.h2>
         <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/70">
-          Got a workflow you want gone, a backend to build or an automation idea? Slide into my inbox. I reply fast, and I&apos;ll tell you straight up how I&apos;d ship it.
+          Got a workflow you want gone, a backend to build or an automation idea? Let&apos;s talk.
         </p>
 
         <a href={`mailto:${profile.email}`} className="group mt-10 inline-block max-w-full">

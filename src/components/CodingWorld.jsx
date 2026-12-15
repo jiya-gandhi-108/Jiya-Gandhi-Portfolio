@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { MaskHeading } from './Motion'
@@ -7,23 +7,15 @@ import { onImgError } from '../lib/data'
 
 // "My coding world": every project on a U-shaped arc. The section pins while you scroll; scrolling
 // moves the cards down a big dashed circle on the right, and the one in the middle sits straight
-// and in focus while its details show on the left. Projects that aren't in "Projects I've
-// delivered" come first. Every card carries its category tag.
+// and in focus while its details show on the left. Every card carries its tag.
 const PER = 50 // vh of scrolling per project
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const toList = (v) => (Array.isArray(v) ? v : String(v || '').split(/[,|]/).map((s) => s.trim()).filter(Boolean))
 const pad = (n) => String(n).padStart(2, '0')
 
 export default function CodingWorld({ projects = [] }) {
-  // not-featured first (AI, then websites, then dashboards, each in category_order),
-  // then the featured ones (in featured order)
-  const list = useMemo(() => {
-    const rank = { ai: 0, websites: 1, dashboards: 2 }
-    const rest = projects.filter((p) => !p.featured)
-      .sort((a, b) => (rank[a.category] ?? 9) - (rank[b.category] ?? 9) || (a.category_order ?? 99) - (b.category_order ?? 99))
-    const feat = projects.filter((p) => p.featured).sort((a, b) => (a.featured_order ?? 99) - (b.featured_order ?? 99))
-    return [...rest, ...feat]
-  }, [projects])
+  // shown in the order given (worldProjects in lib/data.js)
+  const list = projects
   const n = list.length
   const secRef = useRef(null)
   const pinRef = useRef(null)
@@ -93,7 +85,7 @@ export default function CodingWorld({ projects = [] }) {
     <section id="archive" className="pt-16 sm:pt-24">
       <div className="wrap">
         <MaskHeading text="My coding world" accent={[1]} />
-        <p className="mt-5 max-w-lg text-base text-ink/65">All {n} builds. Keep scrolling to move through them, click a card to open it.</p>
+        <p className="mt-5 max-w-lg text-base text-ink/65">More builds. Keep scrolling to move through them, click a card to open it.</p>
       </div>
 
       <div ref={secRef} className="relative mt-6" style={{ height: `${100 + (n - 1) * PER}vh` }}>
