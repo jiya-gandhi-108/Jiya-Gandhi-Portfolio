@@ -23,7 +23,7 @@ export const profile = {
   // WhatsApp number in international format, digits only
   whatsapp: '919213729985',
   github_url: 'https://github.com/jiya-gandhi-108',
-  linkedin_url: 'https://www.linkedin.com/in/jiya-gandhi-108',
+  linkedin_url: 'https://www.linkedin.com/in/jiya-gandhi108',
   resume_url: '/Jiya_Gandhi_Resume.pdf',
   avatar_url: '/assets/jiya.jpg',
   // Background-removed portrait used in the hero. Replace this file to change the photo.
@@ -197,11 +197,30 @@ export const experience = [
 ]
 
 // Projects live in src/data/projects.json (images in public/projects/).
-// Order: sort_order ascending. `featured: true` → "Stuff I've shipped";
+// Order: sort_order ascending. `featured: true` → "Projects I've delivered";
 // every project shows in the archive strip.
 export const projects = [...projectsData].sort(
   (a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0) || String(a.created_at).localeCompare(String(b.created_at)),
 )
+
+// Work categories. Every project in projects.json has `category` set to one of these ids.
+// `label` shows as the tag on every project image; `title` heads the category section.
+export const categories = [
+  { id: 'ai', label: 'AI & Automation', title: 'AI & Automation', blurb: 'Agents, chatbots, voice agents and workflows that do the repetitive work.' },
+  { id: 'dashboards', label: 'Admin Dashboards', title: 'Admin dashboards & web apps', blurb: 'Back offices, SaaS consoles and real-time apps that teams open every day.' },
+  { id: 'websites', label: 'Websites & E-commerce', title: 'Websites, e-commerce & portfolios', blurb: 'Business sites, stores and personal brands, built and shipped live.' },
+]
+// If a project image can't load (e.g. a live-page capture is down), fall back to `image_fallback`
+export const onImgError = (p) => (e) => {
+  const el = e.currentTarget
+  if (p?.image_fallback && el.dataset.fb !== '1') { el.dataset.fb = '1'; el.src = p.image_fallback }
+}
+export const categoryOf = (p) => categories.find((c) => c.id === p?.category) || null
+
+// "Projects I've delivered": featured projects in the order set by `featured_order`
+export const featuredProjects = projects
+  .filter((p) => p.featured)
+  .sort((a, b) => (a.featured_order ?? 99) - (b.featured_order ?? 99))
 
 export const getProjectById = (id) => projects.find((p) => String(p.id) === String(id)) || null
 export const getExperienceById = (id) => experience.find((e) => String(e.id) === String(id)) || null

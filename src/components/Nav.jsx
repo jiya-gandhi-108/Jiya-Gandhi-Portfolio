@@ -13,8 +13,9 @@ const links = [
 ]
 const mobileLinks = [
   { href: '/#top', label: 'Home' },
-  { href: '/#work', label: "Stuff I've shipped" },
-  { href: '/#archive', label: 'Full archive' },
+  { href: '/#work', label: "Projects I've delivered" },
+  { href: '/#categories', label: 'Work by type' },
+  { href: '/#archive', label: 'My coding world' },
   { href: '/#process', label: 'How I work' },
   { href: '/#principles', label: 'How I think' },
   { href: '/#experience', label: 'Journey' },

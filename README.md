@@ -45,3 +45,15 @@ Everything is hardcoded — edit, commit, and redeploy:
 
 ## Notes
 - Fonts: **Fraunces** (display serif) + **Hanken Grotesk** (sans), from Google Fonts.
+
+## Sections and categories (v10)
+
+- Every project in `src/data/projects.json` has a `category`: `ai`, `dashboards` or `websites`
+  (labels live in `categories` in `src/lib/data.js`). The label shows as a tag on every project image.
+- `category_order` sets the order inside each category section (the first one gets the wide card).
+- `featured: true` + `featured_order` decide "Stuff I've shipped" and its order.
+- `image_position` (CSS object-position) and `image_fallback` (used if `image_url` fails) are optional.
+- Images for live sites load straight from the live site. Rightland India and Kukje Overseas use a
+  capture of their live homepage (`s0.wp.com/mshots`); the very first request can show a
+  "generating" placeholder for a few seconds until the capture is ready.
+- My Coding World auto-advances every 3.4 s (`HOLD` + `MOVE` in `src/components/CodingWorld.jsx`).

@@ -2,9 +2,21 @@ import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Github, ExternalLink, FileText } from 'lucide-react'
 import { MaskHeading, ClipReveal, FadeUp } from './Motion'
+import { categoryOf, onImgError } from '../lib/data'
 
 const toList = (v) => (Array.isArray(v) ? v : String(v || '').split(/[,|]/).map((s) => s.trim()).filter(Boolean))
 export const initials = (t) => t.split(' ').map((w) => w[0]).join('').slice(0, 3)
+
+// Small pill that says which section a project belongs to. Sits on top of project images.
+export function CategoryTag({ project, className = '' }) {
+  const c = categoryOf(project)
+  if (!c) return null
+  return (
+    <span className={`pointer-events-none inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1.5 font-mono text-[10.5px] font-600 uppercase tracking-[0.08em] text-accent ring-1 ring-accent/40 backdrop-blur ${className}`}>
+      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />{c.label}
+    </span>
+  )
+}
 
 export function StackTags({ items = [], className = '', light = false }) {
   return (
@@ -23,7 +35,6 @@ function ProjectRow({ project, index }) {
   const reduce = useReducedMotion()
   const flip = index % 2 === 1
   const stack = toList(project.stack)
-  const meta = [project.tag, project.year].filter(Boolean).join(' · ')
   // projects whose showcase image is light get a light-mode panel ("theme": "light" in projects.json)
   const L = project.theme === 'light'
   const iconCls = L ? 'icon-btn border-black/20 text-black hover:border-black hover:text-black' : 'icon-btn'
@@ -38,8 +49,7 @@ function ProjectRow({ project, index }) {
     >
       <div className={flip ? 'lg:order-2' : ''}>
         <FadeUp>
-          {meta && <p className={`date ${L ? 'text-black/60' : 'text-accent'}`}>{meta}</p>}
-          <Link to={`/project/${project.id}`} className="group mt-3 block">
+          <Link to={`/project/${project.id}`} className="group block">
             <h3 className={`h-card text-[clamp(1.8rem,3.3vw,2.9rem)] transition-colors ${L ? 'text-black group-hover:text-black/65' : 'group-hover:text-accent'}`}>{project.title}</h3>
           </Link>
           <p className={`mt-5 max-w-xl text-[17px] leading-relaxed ${L ? 'text-black/75' : 'text-ink/80'}`}>{project.summary || project.built || project.subtitle}</p>
@@ -64,6 +74,8 @@ function ProjectRow({ project, index }) {
               whileInView={{ scale: 1 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 1.4, ease: [0.2, 0.7, 0.1, 1] }}
+              onError={onImgError(project)}
+              style={{ objectPosition: project.image_position || 'top' }}
               className="h-full w-full object-cover transition-[filter] duration-500 group-hover:brightness-110"
             />
           ) : (
@@ -71,6 +83,7 @@ function ProjectRow({ project, index }) {
               <span className="font-display text-7xl font-900 text-line">{initials(project.title)}</span>
             </div>
           )}
+          <CategoryTag project={project} className="absolute left-4 top-4" />
           <span className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-accent text-black opacity-0 transition-opacity group-hover:opacity-100">
             <ArrowUpRight size={18} />
           </span>
@@ -84,7 +97,7 @@ export default function Projects({ projects = [] }) {
   if (!projects.length) return null
   return (
     <section id="work" className="wrap py-16 sm:py-24">
-      <MaskHeading text="Stuff I've shipped" accent={[2]} />
+      <MaskHeading text="Projects I've delivered" accent={[2]} />
       <FadeUp>
         <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink/70">Production systems, AI agents and full-stack apps. Built end to end, no tutorials harmed.</p>
       </FadeUp>
