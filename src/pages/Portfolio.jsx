@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
 import { HOME_SCROLL_KEY, INTRO_SEEN_KEY, storage } from '../lib/backHome'
 import NameReveal from '../components/NameReveal'
@@ -13,7 +13,9 @@ import Experience from '../components/Experience'
 import Skills from '../components/Skills'
 import Freelance from '../components/Freelance'
 import Contact from '../components/Contact'
-import { profile, projects, experience, pitch } from '../lib/data'
+import { profile, projects, experience, pitch, featuredProjects } from '../lib/data'
+import WorkRoute from '../components/WorkRoute'
+import CategorySections from '../components/CategorySections'
 
 export default function Portfolio() {
   const location = useLocation()
@@ -47,7 +49,6 @@ export default function Portfolio() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => { cancelAnimationFrame(raf); cancelAnimationFrame(tick); window.removeEventListener('scroll', onScroll) }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
-  const featured = useMemo(() => projects.filter((p) => p.featured), [])
 
   return (
     <>
@@ -58,7 +59,9 @@ export default function Portfolio() {
       <main>
         <Hero profile={profile} started={revealDone} />
         <About text={pitch} tldr={profile.tldr} />
-        <Projects projects={featured} />
+        <WorkRoute projects={projects} />
+        <Projects projects={featuredProjects} />
+        <CategorySections projects={projects} />
         <CodingWorld projects={projects} />
         <Process />
         <Principles />

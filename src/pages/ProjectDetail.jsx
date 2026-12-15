@@ -7,7 +7,7 @@ import Footer from '../components/Footer'
 import RichText from '../components/RichText'
 import { ClipReveal, FadeUp } from '../components/Motion'
 import { initials } from '../components/Projects'
-import { profile, projects as all, getProjectById } from '../lib/data'
+import { profile, projects as all, getProjectById, categoryOf, onImgError } from '../lib/data'
 import { useBackHome } from '../lib/backHome'
 
 const toList = (v) => (Array.isArray(v) ? v : String(v || '').split(/[,|]/).map((s) => s.trim()).filter(Boolean))
@@ -28,6 +28,7 @@ export default function ProjectDetail() {
   // only facts that actually have a value make it into the strip
   const facts = project ? [
     ['Year', project.year],
+    ['Section', categoryOf(project)?.label],
     ['Category', project.tag],
     ['Status', project.status],
   ].filter(([, v]) => v) : []
@@ -62,14 +63,14 @@ export default function ProjectDetail() {
 
             <ClipReveal className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-line bg-graphite">
               {project.image_url ? (
-                <img src={project.image_url} alt={project.title} className="aspect-[4/3] w-full object-cover" />
+                <img src={project.image_url} onError={onImgError(project)} alt={project.title} style={{ objectPosition: project.image_position || 'top' }} className="aspect-[4/3] w-full object-cover" />
               ) : (
                 <div className="grid aspect-[4/3] place-items-center"><span className="font-display text-7xl font-900 text-line">{initials(project.title)}</span></div>
               )}
             </ClipReveal>
 
             {facts.length > 0 && (
-              <dl className={`mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line ${facts.length > 2 ? 'sm:grid-cols-3' : 'grid-cols-2'}`}>
+              <dl className={`mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line ${facts.length > 3 ? 'grid-cols-2 sm:grid-cols-4' : facts.length > 2 ? 'sm:grid-cols-3' : 'grid-cols-2'}`}>
                 {facts.map(([label, value]) => (
                   <div key={label} className="bg-bg p-4">
                     <dt className="date font-500 text-muted">{label}</dt>
