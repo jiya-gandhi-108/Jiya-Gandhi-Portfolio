@@ -59,8 +59,8 @@ export default function Portfolio() {
       <main>
         <Hero profile={profile} started={revealDone} />
         <About text={pitch} tldr={profile.tldr} />
-        <WorkRoute projects={projects} />
         <Projects projects={featuredProjects} />
+        <WorkRoute projects={projects} />
         <CategorySections projects={projects} />
         <CodingWorld projects={projects} />
         <Process />

@@ -5,7 +5,7 @@ import { CategoryTag, initials } from './Projects'
 import { categories, onImgError } from '../lib/data'
 
 // One section per kind of work (AI & automation, dashboards, websites). Each lists every project
-// whose `category` matches and that isn't already in "Projects I've delivered", in `category_order`. The first one gets the wide card.
+// whose `category` matches and that isn't already in "Projects I've delivered", in `category_order`. All cards are the same size.
 function WorkCard({ project, big = false }) {
   return (
     <article className={`card group relative flex flex-col overflow-hidden transition-colors hover:border-accent/60 ${big ? 'lg:col-span-2' : ''}`}>
@@ -61,7 +61,7 @@ export default function CategorySections({ projects = [] }) {
               </div>
             </div>
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {list.map((p, k) => <WorkCard key={p.id} project={p} big={k === 0} />)}
+              {list.map((p) => <WorkCard key={p.id} project={p} />)}
             </div>
           </section>
         )

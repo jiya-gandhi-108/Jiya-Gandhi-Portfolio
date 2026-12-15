@@ -50,7 +50,7 @@ Everything is hardcoded — edit, commit, and redeploy:
 
 - Every project in `src/data/projects.json` has a `category`: `ai`, `dashboards` or `websites`
   (labels live in `categories` in `src/lib/data.js`). The label shows as a tag on every project image.
-- `category_order` sets the order inside each category section (the first one gets the wide card).
+- `category_order` sets the order inside each category section (all cards are the same size).
 - `featured: true` + `featured_order` decide "Stuff I've shipped" and its order.
 - `image_position` (CSS object-position) and `image_fallback` (used if `image_url` fails) are optional.
 - Images for live sites load straight from the live site. Rightland India and Kukje Overseas use a
