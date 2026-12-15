@@ -21,10 +21,12 @@ export default {
       keyframes: {
         marquee: { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
         blink: { '0%,100%': { opacity: '1' }, '50%': { opacity: '0.2' } },
+        nudge: { '0%,70%,100%': { marginRight: '0px' }, '80%': { marginRight: '-6px' }, '90%': { marginRight: '0px' } },
       },
       animation: {
         marquee: 'marquee 40s linear infinite',
         blink: 'blink 1.4s steps(2) infinite',
+        nudge: 'nudge 2.4s ease-in-out infinite',
       },
     },
   },

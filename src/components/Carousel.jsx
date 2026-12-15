@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 // One slide at a time, with < > buttons on both sides and radio-style dots for the slide number.
-export default function Carousel({ items = [], render, label = 'Slides' }) {
+export default function Carousel({ items = [], render, label = 'Slides', arrowTop = '50%' }) {
   const reduce = useReducedMotion()
   const [[i, dir], setI] = useState([0, 0])
   const n = items.length
@@ -11,12 +11,15 @@ export default function Carousel({ items = [], render, label = 'Slides' }) {
   const go = (d) => setI(([k]) => [(k + d + n) % n, d])
   const to = (k) => setI(([cur]) => [k, k > cur ? 1 : -1])
 
-  const arrow = 'grid h-12 w-12 shrink-0 place-items-center rounded-full border border-line bg-bg text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-30'
+  // big lime buttons so it's obvious there's more to see
+  const arrow = 'grid shrink-0 place-items-center rounded-full bg-accent text-black shadow-[0_0_0_6px_rgba(140,255,46,.15),0_12px_30px_rgba(0,0,0,.5)] transition-transform hover:scale-110 disabled:opacity-30'
+  const side = `${arrow} absolute z-20 hidden h-14 w-14 -translate-y-1/2 sm:grid`
+  const next = items[(i + 1) % n]
   return (
     <div className="relative" role="region" aria-roledescription="carousel" aria-label={label}>
-      <div className="flex items-center gap-3 sm:gap-5">
-        <button type="button" onClick={() => go(-1)} className={`${arrow} hidden sm:grid`} aria-label="Previous slide" disabled={n < 2}><ChevronLeft size={22} /></button>
-        <div className="relative min-w-0 flex-1 overflow-hidden">
+      <div className="relative">
+        <button type="button" onClick={() => go(-1)} style={{ top: arrowTop }} className={`${side} left-0 -translate-x-1/2`} aria-label="Previous slide" disabled={n < 2}><ChevronLeft size={26} strokeWidth={2.5} /></button>
+        <div className="relative min-w-0 overflow-hidden">
           <AnimatePresence mode="wait" initial={false} custom={dir}>
             <motion.div
               key={i}
@@ -32,12 +35,12 @@ export default function Carousel({ items = [], render, label = 'Slides' }) {
             </motion.div>
           </AnimatePresence>
         </div>
-        <button type="button" onClick={() => go(1)} className={`${arrow} hidden sm:grid`} aria-label="Next slide" disabled={n < 2}><ChevronRight size={22} /></button>
+        <button type="button" onClick={() => go(1)} style={{ top: arrowTop }} className={`${side} right-0 translate-x-1/2 animate-nudge`} aria-label="Next slide" disabled={n < 2}><ChevronRight size={26} strokeWidth={2.5} /></button>
       </div>
 
       {/* slide number as radio dots (+ arrows on phones) */}
       <div className="mt-6 flex items-center justify-center gap-4">
-        <button type="button" onClick={() => go(-1)} className={`${arrow} h-10 w-10 sm:hidden`} aria-label="Previous slide"><ChevronLeft size={20} /></button>
+        <button type="button" onClick={() => go(-1)} className={`${arrow} h-11 w-11 sm:hidden`} aria-label="Previous slide"><ChevronLeft size={22} strokeWidth={2.5} /></button>
         <div className="flex items-center gap-3" role="radiogroup" aria-label="Choose slide">
           {items.map((_, k) => (
             <button
@@ -53,8 +56,13 @@ export default function Carousel({ items = [], render, label = 'Slides' }) {
             </button>
           ))}
         </div>
-        <button type="button" onClick={() => go(1)} className={`${arrow} h-10 w-10 sm:hidden`} aria-label="Next slide"><ChevronRight size={20} /></button>
+        <button type="button" onClick={() => go(1)} className={`${arrow} h-11 w-11 sm:hidden`} aria-label="Next slide"><ChevronRight size={22} strokeWidth={2.5} /></button>
       </div>
+      {n > 1 && (
+        <button type="button" onClick={() => go(1)} className="mx-auto mt-3 block font-mono text-[12px] uppercase tracking-[0.1em] text-ink/55 transition-colors hover:text-accent">
+          {String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')} · Next: <span className="text-accent">{next.title}</span> →
+        </button>
+      )}
     </div>
   )
 }

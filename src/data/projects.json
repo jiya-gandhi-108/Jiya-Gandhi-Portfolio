@@ -630,7 +630,8 @@
   "created_at": "2026-12-15T00:00:00+00:00",
   "label": "E-commerce Website",
   "video_url": "/videos/real-estate-website.mp4",
-  "poster_url": "/videos/real-estate-website.jpg"
+  "poster_url": "/videos/real-estate-website.jpg",
+  "blurb": "A luxury property site for India, Dubai, London and Bali. Search in plain words, browse homes on a scroll-driven arc, and switch prices between four currencies."
  },
  {
   "id": "jiya-travel-website",
@@ -667,7 +668,8 @@
   "created_at": "2026-12-15T00:00:00+00:00",
   "label": "Travel Website",
   "video_url": "/videos/travel-website.mp4",
-  "poster_url": "/videos/travel-website.jpg"
+  "poster_url": "/videos/travel-website.jpg",
+  "blurb": "A night sky of drifting lanterns, 2027 trips you can join and a journal of past trips. Scroll-expanding trip photos, a paper-plane route and a form that prints a trip ticket."
  },
  {
   "id": "rightland-india",

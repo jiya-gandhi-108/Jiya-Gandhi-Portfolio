@@ -28,12 +28,12 @@ function Img({ p, className = '' }) {
 export function ChatbotsSection({ projects = [] }) {
   if (!projects.length) return null
   return (
-    <section id="chatbots" className="wrap py-16 sm:py-24">
+    <section id="chatbots" className="wrap max-w-[1440px] py-16 sm:py-24">
       <MaskHeading text="AI chatbots" accent={[1]} />
       <FadeUp><p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink/70">Bots that answer from a business&apos;s own content and turn chats into leads.</p></FadeUp>
       <div className="mt-10">
         <Carousel label="AI chatbots" items={projects} render={(p) => (
-          <article className="card grid overflow-hidden lg:grid-cols-[1.35fr_1fr]">
+          <article className="card grid overflow-hidden lg:grid-cols-[1.5fr_1fr]">
             <Link to={`/project/${p.id}`} className="relative block bg-bg" aria-label={`Open ${p.title}`}>
               <Img p={p} className="aspect-[4/3] h-full w-full" />
               <CategoryTag project={p} className="absolute left-4 top-4" />
@@ -84,7 +84,7 @@ export function ExplorationsSection({ projects = [] }) {
       <MaskHeading text="UI/UX explorations" accent={[1]} />
       <FadeUp><p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink/70">Interaction-heavy sites, recorded live.</p></FadeUp>
       <div className="mt-10">
-        <Carousel label="UI/UX explorations" items={projects} render={(p) => (
+        <Carousel label="UI/UX explorations" arrowTop="40%" items={projects} render={(p) => (
           <article>
             <div className="relative overflow-hidden rounded-2xl border border-line">
               <Video p={p} />
@@ -93,7 +93,8 @@ export function ExplorationsSection({ projects = [] }) {
             <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="min-w-0">
                 <h3 className="h-card text-[clamp(1.4rem,2.4vw,2rem)]">{p.title}</h3>
-                <p className="mt-1.5 text-[15.5px] text-ink/70">{p.subtitle}</p>
+                <p className="mt-1.5 text-[15.5px] font-600 text-ink/85">{p.subtitle}</p>
+                {p.blurb && <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-ink/65">{p.blurb}</p>}
               </div>
               <div className="flex shrink-0 flex-wrap items-center gap-3"><Links p={p} small /></div>
             </div>
