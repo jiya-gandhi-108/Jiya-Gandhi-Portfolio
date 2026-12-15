@@ -15,7 +15,6 @@ import Freelance from '../components/Freelance'
 import Contact from '../components/Contact'
 import { profile, projects, experience, pitch, featuredProjects } from '../lib/data'
 import WorkRoute from '../components/WorkRoute'
-import CategorySections from '../components/CategorySections'
 
 export default function Portfolio() {
   const location = useLocation()
@@ -59,10 +58,9 @@ export default function Portfolio() {
       <main>
         <Hero profile={profile} started={revealDone} />
         <About text={pitch} tldr={profile.tldr} />
-        <WorkRoute projects={projects} />
         <Projects projects={featuredProjects} />
-        <CategorySections projects={projects} />
         <CodingWorld projects={projects} />
+        <WorkRoute projects={projects} />
         <Process />
         <Principles />
         <Experience items={experience} />

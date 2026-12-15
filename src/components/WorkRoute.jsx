@@ -3,21 +3,21 @@ import { Link } from 'react-router-dom'
 import { onImgError } from '../lib/data'
 
 // "Projects woven build by build": one lime route across a dark map, a stop for each kind of work,
-// and polaroids of real projects pinned along the way. Stops link to their work section,
+// and polaroids of real projects pinned along the way. Stops link to My Coding World,
 // polaroids open the project.
 // [label, desktop x%, y%, section anchor, polaroid project id | null, polaroid [x%, y%, rotation]]
 const STOPS = [
-  ['AI Automation', 8, 33, '#ai', '1e75e24a-a587-46d2-84dc-1a1d47b9254d', [3, 7, -5]],
-  ['n8n Workflows', 20, 24, '#ai'],
-  ['Voice Agents', 31, 13, '#ai', 'a67bb871-153d-4c0d-93cf-356193233e83', [34, 5, 4]],
+  ['AI Automation', 8, 33, '#archive', '1e75e24a-a587-46d2-84dc-1a1d47b9254d', [3, 7, -5]],
+  ['n8n Workflows', 20, 24, '#archive'],
+  ['Voice Agents', 31, 13, '#archive', 'a67bb871-153d-4c0d-93cf-356193233e83', [34, 5, 4]],
   ['Python', 41, 33, '#skills'],
   ['FastAPI', 50, 22, '#skills'],
   ['Computer Vision', 54, 42, '#skills'],
-  ['Conversational AI', 64, 30, '#ai', 'resolveai', [52, 47, -3]],
-  ['Chatbots', 74, 13, '#ai', 'whatsapp-ai-chatbot', [77, 4, 5]],
-  ['Websites', 89, 30, '#websites'],
-  ['E-commerce', 78, 58, '#websites', '88a77dcb-2bfe-4d10-8d78-5caca3e120d5', [86, 44, -4]],
-  ['Admin Dashboards', 91, 86, '#dashboards', 'gd-admin-dashboard', [64, 66, 3]],
+  ['Conversational AI', 64, 30, '#archive', 'resolveai', [52, 47, -3]],
+  ['Chatbots', 74, 13, '#archive', 'whatsapp-ai-chatbot', [77, 4, 5]],
+  ['Websites', 89, 30, '#archive'],
+  ['E-commerce', 78, 58, '#archive', '88a77dcb-2bfe-4d10-8d78-5caca3e120d5', [86, 44, -4]],
+  ['Admin Dashboards', 91, 86, '#archive', 'gd-admin-dashboard', [64, 66, 3]],
 ]
 const LEFT_LABEL = new Set(['Voice Agents'])
 
