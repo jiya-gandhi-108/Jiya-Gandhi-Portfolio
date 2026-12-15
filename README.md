@@ -50,10 +50,11 @@ Everything is hardcoded — edit, commit, and redeploy:
 
 - Every project in `src/data/projects.json` has a `category`: `ai`, `dashboards` or `websites`
   (labels live in `categories` in `src/lib/data.js`). The label shows as a tag on every project image.
-- `category_order` sets the order inside each category section (all cards are the same size).
+- `category_order` sets the order within a category in My Coding World (non-featured projects come first).
 - `featured: true` + `featured_order` decide "Stuff I've shipped" and its order.
 - `image_position` (CSS object-position) and `image_fallback` (used if `image_url` fails) are optional.
 - Images for live sites load straight from the live site. Rightland India and Kukje Overseas use a
   capture of their live homepage (`s0.wp.com/mshots`); the very first request can show a
   "generating" placeholder for a few seconds until the capture is ready.
-- My Coding World auto-advances every 3.4 s (`HOLD` + `MOVE` in `src/components/CodingWorld.jsx`).
+- My Coding World is scroll-driven: `PER` (vh of scroll per project) in `src/components/CodingWorld.jsx`.
+- "Projects I've delivered" rows alternate dark / light boxes automatically.

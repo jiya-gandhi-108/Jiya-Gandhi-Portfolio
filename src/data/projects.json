@@ -568,7 +568,7 @@
   "tag": "Website · Recruitment",
   "year": "2026",
   "status": "Live",
-  "image_url": "https://s0.wp.com/mshots/v1/https%3A%2F%2Fkukjeoverseas.com%2F?w=1600&h=1200",
+  "image_url": "/projects/kukje-overseas-website.png",
   "demo_url": "https://kukjeoverseas.com/",
   "problem": "The agency needed one site that speaks to two audiences at once: candidates looking for jobs abroad and employers looking for vetted staff.",
   "built": "A multi-section recruitment website: rotating hero for each service, industries grid, collar categories, services, team, client logos, FAQ and blog, with application and enquiry forms wired to the admin dashboard.",
@@ -590,8 +590,9 @@
   "featured": false,
   "sort_order": 5,
   "created_at": "2026-12-15T00:00:00+00:00",
-  "image_fallback": "https://kukjeoverseas.com/nextr/img/og.webp",
-  "category_order": 3
+  "category_order": 3,
+  "image_position": "center",
+  "theme": "light"
  },
  {
   "id": "aarna-real-estate",
@@ -638,7 +639,7 @@
   "tag": "Website · Personal Brand",
   "year": "2026",
   "status": "Live",
-  "image_url": "https://images.unsplash.com/photo-1746093846930-ab89242b9fb9?auto=format&fit=crop&q=72&w=1600",
+  "image_url": "/projects/travel-website.png",
   "image_position": "center",
   "github_url": "https://github.com/jiya-gandhi-108/jiya-travel-website",
   "demo_url": "https://jiya-travel-website-site.vercel.app/",

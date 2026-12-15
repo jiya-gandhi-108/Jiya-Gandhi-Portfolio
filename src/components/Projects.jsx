@@ -35,16 +35,16 @@ function ProjectRow({ project, index }) {
   const reduce = useReducedMotion()
   const flip = index % 2 === 1
   const stack = toList(project.stack)
-  // projects whose showcase image is light get a light-mode panel ("theme": "light" in projects.json)
-  const L = project.theme === 'light'
+  // boxes alternate: dark, light, dark, light... so two light boxes never sit together
+  const L = index % 2 === 1
   const iconCls = L ? 'icon-btn border-black/20 text-black hover:border-black hover:text-black' : 'icon-btn'
 
   return (
     <article
       className={`grid items-center gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16 ${
         L
-          ? 'my-8 -mx-5 rounded-[28px] bg-light px-5 py-10 text-black sm:-mx-8 sm:px-8 sm:py-14 lg:-mx-10 lg:px-10'
-          : 'border-t border-line py-12 sm:py-16'
+          ? 'my-6 -mx-5 rounded-[28px] bg-light px-5 py-10 text-black sm:-mx-8 sm:px-8 sm:py-14 lg:-mx-10 lg:px-10'
+          : 'my-6 -mx-5 rounded-[28px] border border-line bg-graphite px-5 py-10 sm:-mx-8 sm:px-8 sm:py-14 lg:-mx-10 lg:px-10'
       }`}
     >
       <div className={flip ? 'lg:order-2' : ''}>
