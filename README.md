@@ -48,7 +48,7 @@ Everything is hardcoded — edit, commit, and redeploy:
 
 ## Sections and categories (v10)
 
-- Every project in `src/data/projects.json` has a `category`: `ai`, `dashboards` or `websites`
+- Every project has a `label` (the tag shown on its image) and a `category` (`ai`, `dashboards` or `websites`, used for ordering)
   (labels live in `categories` in `src/lib/data.js`). The label shows as a tag on every project image.
 - `category_order` sets the order within a category in My Coding World (non-featured projects come first).
 - `featured: true` + `featured_order` decide "Stuff I've shipped" and its order.

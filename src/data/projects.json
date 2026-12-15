@@ -45,7 +45,8 @@
   "theme": "light",
   "category": "ai",
   "featured_order": 3,
-  "category_order": 3
+  "category_order": 3,
+  "label": "AI & Automation"
  },
  {
   "id": "a67bb871-153d-4c0d-93cf-356193233e83",
@@ -86,7 +87,8 @@
   "outcome": "First-round screening runs without a recruiter on the phone. Every call lands in Zoho Recruit as a structured record (outcome, answers, AI summary, rating, next step), so recruiters jump straight to the candidates worth their time.",
   "category": "ai",
   "featured_order": 1,
-  "category_order": 2
+  "category_order": 2,
+  "label": "AI & Automation"
  },
  {
   "id": "8d1e13bd-14b5-4def-bfdd-bd77bb835c2b",
@@ -123,7 +125,8 @@
   "long_desc": "Growing Digitally is a full-stack marketing website and CMS for a Delhi NCR agency. The public site (home, about, services, process, pricing, blog, contact) renders from database-backed content, so the team edits everything from a custom admin dashboard instead of touching code. Auth is role-based (Admin, Team, and Client) with bcrypt hashing, CSRF protection, and session regeneration. Contact enquiries submit over AJAX, save to a leads table, alert the admin by email, and get tracked in the dashboard. Ten admin modules cover leads, banners, content, services, pricing, testimonials, blog, users, and SEO/tracking settings. Built in plain PHP 8 with no framework, it deploys on low-cost shared hosting from a single SQL schema.",
   "outcome": "A marketing site and back office in one: leads are captured and tracked in a single place, content/pricing/blog can be changed on demand by non-technical staff, and the whole system runs on inexpensive shared hosting.",
   "category": "websites",
-  "category_order": 6
+  "category_order": 6,
+  "label": "Agency Website"
  },
  {
   "id": "e40d481d-b449-408d-abb0-d905c5585b7b",
@@ -175,7 +178,8 @@
   "sort_order": 1,
   "created_at": "2026-09-08T20:30:32.338507+00:00",
   "category": "ai",
-  "category_order": 6
+  "category_order": 6,
+  "label": "AI & Automation"
  },
  {
   "id": "dd36321d-2767-4aa7-bc7b-a7f9f5cac3ea",
@@ -215,7 +219,8 @@
   "long_desc": "Three roles sit in a hierarchy: owner assigns to leaders and employees, leaders assign within their own team. Every task carries a deadline, and a Postgres trigger fires a notification the moment one is assigned. Reminders escalate on their own: due-today tasks ping every few hours until closed, and a 6 PM alert nudges anyone who hasn't filed their daily report. When a task is completed the assigner is notified, and early completion triggers an appreciation note. In-app pop-ups arrive over Supabase Realtime while the app is open; a scheduled Supabase Edge Function delivers the same alerts as browser push and email when it's closed. The owner overview adds a live analytics layer: KPI cards with week-over-week deltas, on-time-vs-late and status donuts, daily-completion and report-submission bars, and a top-performers table, all computed from real data with dependency-free inline SVG.",
   "outcome": "Replaced ad-hoc messaging with a single source of truth for who owns what and by when. Deadlines, reminders, and mandatory EOD reports are now enforced automatically, and the owner sees on-time rates, overdue tasks, and missing reports at a glance instead of chasing updates.",
   "category": "dashboards",
-  "category_order": 4
+  "category_order": 4,
+  "label": "Admin Dashboards"
  },
  {
   "id": "99c8903d-8e87-4313-b9bd-f07e7d68f6eb",
@@ -254,7 +259,8 @@
   "outcome": "A working collaborative coding environment where a group joins a room and immediately starts editing together, with chat and live presence built in. No setup, screen sharing, or copying code between tools. It demonstrates authenticated WebSocket sessions, room-scoped event broadcasting, and synchronized client state across concurrent users.",
   "category": "dashboards",
   "featured_order": 4,
-  "category_order": 5
+  "category_order": 5,
+  "label": "AI & Automation"
  },
  {
   "id": "4a63acaa-c08b-47fa-8d1e-073ad33b7143",
@@ -294,7 +300,8 @@
   "long_desc": "A request first goes to the Research agent, which pulls live web data, trends, and competitor signals via the Serper API. The Outline agent then structures the piece around topic clusters and funnel stage. The Draft agent generates the content, retrieving relevant brand voice and past content from a pgvector-backed RAG memory so output stays consistent with what the brand has published before. The Editor agent reviews for fluff, clarity, and tone, and the SEO agent optimizes keyword density, headings, meta content, and readability using the DataForSEO API. A content calendar and collaboration workspace sits around the pipeline, with version history, comments, and a Notion-style editor, and finished content can publish directly to WordPress or Ghost or trigger Zapier/Make webhooks.",
   "outcome": "A repeatable pipeline that produces research-backed, brand-consistent, SEO-optimized content instead of one-off generic drafts, with planning, generation, review, and publishing all handled in one platform.",
   "category": "ai",
-  "category_order": 7
+  "category_order": 7,
+  "label": "AI & Automation"
  },
  {
   "id": "88a77dcb-2bfe-4d10-8d78-5caca3e120d5",
@@ -330,7 +337,8 @@
   "outcome": "A working e-commerce platform where customers can browse, add to cart, and check out with real payment processing, with accurate stock enforcement throughout the shopping flow so out-of-stock items can't be purchased.",
   "category": "websites",
   "image_position": "center",
-  "category_order": 5
+  "category_order": 5,
+  "label": "E-commerce"
  },
  {
   "id": "1ec45006-c702-49fe-bec6-6da5aedc04d2",
@@ -371,7 +379,8 @@
   "theme": "light",
   "category": "dashboards",
   "featured_order": 5,
-  "category_order": 3
+  "category_order": 3,
+  "label": "AI & Automation"
  },
  {
   "id": "resolveai",
@@ -422,7 +431,8 @@
   "outcome": "An AI support platform that resolves what it’s allowed to, escalates what it isn’t, and leaves a full audit trail for every decision. Live on Render.",
   "sort_order": 5,
   "created_at": "2026-12-15T00:00:00+00:00",
-  "category_order": 1
+  "category_order": 1,
+  "label": "AI & Automation"
  },
  {
   "id": "whatsapp-ai-chatbot",
@@ -456,7 +466,8 @@
   "featured": false,
   "sort_order": 5,
   "created_at": "2026-12-15T00:00:00+00:00",
-  "category_order": 4
+  "category_order": 4,
+  "label": "AI Chatbot"
  },
  {
   "id": "gd-website-chatbot",
@@ -490,7 +501,8 @@
   "featured": false,
   "sort_order": 5,
   "created_at": "2026-12-15T00:00:00+00:00",
-  "category_order": 5
+  "category_order": 5,
+  "label": "AI Chatbot"
  },
  {
   "id": "gd-admin-dashboard",
@@ -524,7 +536,8 @@
   "featured": false,
   "sort_order": 5,
   "created_at": "2026-12-15T00:00:00+00:00",
-  "category_order": 1
+  "category_order": 1,
+  "label": "Admin Dashboards"
  },
  {
   "id": "kukje-admin-dashboard",
@@ -557,7 +570,8 @@
   "featured": false,
   "sort_order": 5,
   "created_at": "2026-12-15T00:00:00+00:00",
-  "category_order": 2
+  "category_order": 2,
+  "label": "Admin Dashboards"
  },
  {
   "id": "kukje-overseas-website",
@@ -592,7 +606,8 @@
   "created_at": "2026-12-15T00:00:00+00:00",
   "category_order": 3,
   "image_position": "center",
-  "theme": "light"
+  "theme": "light",
+  "label": "Website"
  },
  {
   "id": "aarna-real-estate",
@@ -627,7 +642,8 @@
   "featured": false,
   "sort_order": 5,
   "created_at": "2026-12-15T00:00:00+00:00",
-  "category_order": 2
+  "category_order": 2,
+  "label": "E-commerce Website"
  },
  {
   "id": "jiya-travel-website",
@@ -662,7 +678,8 @@
   "outcome": "A personal site that reads like a travel blog and works like an invitation.",
   "sort_order": 5,
   "created_at": "2026-12-15T00:00:00+00:00",
-  "category_order": 1
+  "category_order": 1,
+  "label": "Travel Website"
  },
  {
   "id": "rightland-india",
@@ -689,7 +706,8 @@
   "sort_order": 5,
   "created_at": "2026-12-15T00:00:00+00:00",
   "image_fallback": "https://rightlandindia.com/img/logo-mark-sm.png",
-  "category_order": 4
+  "category_order": 4,
+  "label": "Website"
  },
  {
   "id": "neobrutalism-portfolio",
@@ -724,6 +742,7 @@
    "Deployment"
   ],
   "outcome": "A portfolio that stands out in a tab full of identical ones, and shows I can design as well as build.",
-  "category_order": 7
+  "category_order": 7,
+  "label": "Portfolio Website"
  }
 ]

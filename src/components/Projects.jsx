@@ -9,11 +9,12 @@ export const initials = (t) => t.split(' ').map((w) => w[0]).join('').slice(0, 3
 
 // Small pill that says which section a project belongs to. Sits on top of project images.
 export function CategoryTag({ project, className = '' }) {
-  const c = categoryOf(project)
-  if (!c) return null
+  // a project's own `label` wins; otherwise the label of its category
+  const text = project?.label || categoryOf(project)?.label
+  if (!text) return null
   return (
     <span className={`pointer-events-none inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1.5 font-mono text-[10.5px] font-600 uppercase tracking-[0.08em] text-accent ring-1 ring-accent/40 backdrop-blur ${className}`}>
-      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />{c.label}
+      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />{text}
     </span>
   )
 }

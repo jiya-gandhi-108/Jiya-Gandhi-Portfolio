@@ -28,7 +28,7 @@ export default function ProjectDetail() {
   // only facts that actually have a value make it into the strip
   const facts = project ? [
     ['Year', project.year],
-    ['Section', categoryOf(project)?.label],
+    ['Type', project.label || categoryOf(project)?.label],
     ['Category', project.tag],
     ['Status', project.status],
   ].filter(([, v]) => v) : []
