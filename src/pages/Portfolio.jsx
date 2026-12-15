@@ -60,9 +60,9 @@ export default function Portfolio() {
         <Hero profile={profile} started={revealDone} />
         <About text={pitch} />
         <Projects projects={featuredProjects} />
-        <Process />
         <ChatbotsSection projects={chatbotProjects} />
         <ExplorationsSection projects={explorationProjects} />
+        <Process />
         <CodingWorld projects={worldProjects} />
         <AllProjectsSection projects={allProjectsOrder} />
         <Principles />

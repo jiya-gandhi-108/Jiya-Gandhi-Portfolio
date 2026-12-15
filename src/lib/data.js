@@ -232,11 +232,11 @@ export const explorationProjects = pick(['jiya-travel-website', 'aarna-real-esta
 export const worldProjects = pick(['e40d481d', '1ec45006', '8d1e13bd', '88a77dcb', 'kukje-overseas-website', 'neobrutalism-portfolio'])
 // All projects grid: the first 3 show by default, the rest after "Show all projects". Mixed tags on purpose.
 export const allProjectsOrder = pick([
-  'resolveai', '8d1e13bd', 'whatsapp-ai-chatbot',
+  'resolveai', 'kukje-overseas-website', 'whatsapp-ai-chatbot',
   'a67bb871', 'jiya-travel-website', 'gd-admin-dashboard',
   '88a77dcb', '1e75e24a', 'neobrutalism-portfolio',
   'kukje-admin-dashboard', 'gd-website-chatbot', 'aarna-real-estate',
-  'e40d481d', 'kukje-overseas-website', 'dd36321d',
+  'e40d481d', '8d1e13bd', 'dd36321d',
   '99c8903d', 'rightland-india', '1ec45006', '4a63acaa',
 ])
 

@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 // One slide at a time, with < > buttons on both sides and radio-style dots for the slide number.
-export default function Carousel({ items = [], render, label = 'Slides', arrowTop = '50%', outside = false }) {
+export default function Carousel({ items = [], render, label = 'Slides', arrowTop = '50%', mobileTop = '50%', outside = false }) {
   const reduce = useReducedMotion()
   const [[i, dir], setI] = useState([0, 0])
   const n = items.length
@@ -21,6 +21,9 @@ export default function Carousel({ items = [], render, label = 'Slides', arrowTo
       <div className={outside ? 'flex gap-5 lg:gap-8' : 'relative'}>
         <button type="button" onClick={() => go(-1)} style={outside ? { marginTop: `calc(${arrowTop} - 28px)` } : { top: arrowTop }} className={outside ? side : `${side} left-0 -translate-x-1/2`} aria-label="Previous slide" disabled={n < 2}><ChevronLeft size={26} strokeWidth={2.5} /></button>
         <div className="relative min-w-0 flex-1 overflow-hidden">
+          {/* phones: the buttons sit on the card's sides */}
+          <button type="button" onClick={() => go(-1)} style={{ top: mobileTop }} className={`${arrow} absolute left-2 z-20 h-10 w-10 -translate-y-1/2 sm:hidden`} aria-label="Previous slide" disabled={n < 2}><ChevronLeft size={20} strokeWidth={2.5} /></button>
+          <button type="button" onClick={() => go(1)} style={{ top: mobileTop }} className={`${arrow} absolute right-2 z-20 h-10 w-10 -translate-y-1/2 sm:hidden`} aria-label="Next slide" disabled={n < 2}><ChevronRight size={20} strokeWidth={2.5} /></button>
           <AnimatePresence mode="wait" initial={false} custom={dir}>
             <motion.div
               key={i}
@@ -39,9 +42,8 @@ export default function Carousel({ items = [], render, label = 'Slides', arrowTo
         <button type="button" onClick={() => go(1)} style={outside ? { marginTop: `calc(${arrowTop} - 28px)` } : { top: arrowTop }} className={outside ? `${side} animate-nudge` : `${side} right-0 translate-x-1/2 animate-nudge`} aria-label="Next slide" disabled={n < 2}><ChevronRight size={26} strokeWidth={2.5} /></button>
       </div>
 
-      {/* slide number as radio dots (+ arrows on phones) */}
+      {/* slide number as radio dots */}
       <div className="mt-6 flex items-center justify-center gap-4">
-        <button type="button" onClick={() => go(-1)} className={`${arrow} h-11 w-11 sm:hidden`} aria-label="Previous slide"><ChevronLeft size={22} strokeWidth={2.5} /></button>
         <div className="flex items-center gap-3" role="radiogroup" aria-label="Choose slide">
           {items.map((_, k) => (
             <button
@@ -57,7 +59,6 @@ export default function Carousel({ items = [], render, label = 'Slides', arrowTo
             </button>
           ))}
         </div>
-        <button type="button" onClick={() => go(1)} className={`${arrow} h-11 w-11 sm:hidden`} aria-label="Next slide"><ChevronRight size={22} strokeWidth={2.5} /></button>
       </div>
       {n > 1 && (
         <button type="button" onClick={() => go(1)} className="mx-auto mt-3 block font-mono text-[12px] uppercase tracking-[0.1em] text-ink/55 transition-colors hover:text-accent">

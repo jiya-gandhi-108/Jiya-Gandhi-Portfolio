@@ -32,7 +32,7 @@ export function ChatbotsSection({ projects = [] }) {
       <MaskHeading text="AI chatbots" accent={[1]} />
       <FadeUp><p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink/70">Bots that answer from a business&apos;s own content and turn chats into leads.</p></FadeUp>
       <div className="mt-10">
-        <Carousel label="AI chatbots" items={projects} render={(p) => (
+        <Carousel label="AI chatbots" mobileTop="calc((100vw - 40px) * 0.375)" items={projects} render={(p) => (
           <article className="card grid overflow-hidden lg:grid-cols-[1.5fr_1fr]">
             <Link to={`/project/${p.id}`} className="relative block bg-bg" aria-label={`Open ${p.title}`}>
               <Img p={p} className="aspect-[4/3] h-full w-full" />
@@ -84,7 +84,7 @@ export function ExplorationsSection({ projects = [] }) {
       <MaskHeading text="UI/UX explorations" accent={[1]} />
       <FadeUp><p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink/70">Interaction-heavy sites, recorded live.</p></FadeUp>
       <div className="mt-10">
-        <Carousel label="UI/UX explorations" outside arrowTop="min(22vw, 300px)" items={projects} render={(p) => (
+        <Carousel label="UI/UX explorations" outside arrowTop="min(22vw, 300px)" mobileTop="calc((100vw - 40px) * 0.28)" items={projects} render={(p) => (
           <article>
             <div className="relative overflow-hidden rounded-2xl border border-line">
               <Video p={p} />
