@@ -1,0 +1,59 @@
+/* Every rule starts with .xmas (or .xm-), so nothing here can touch the normal portfolio. */
+
+/* ---- colours: pine green night, snow cream, holly red, a little gold ---- */
+html.xmas {
+  --bg: 6 23 15;
+  --graphite: 11 36 24;
+  --ink: 255 248 232;
+  --muted: 150 172 156;
+  --line: 34 68 49;
+  --accent: 246 64 56;
+  --light: 255 247 230;
+  --xm-red: #c4202c;
+  --xm-gold: #f5c667;
+}
+/* solid red surfaces take cream text */
+.xmas .bg-accent:not(.h-1):not(.h-1\.5):not(.h-2) { background-color: var(--xm-red); }
+.xmas .bg-accent.text-black, .xmas .btn-primary, .xmas .bg-accent .text-black { color: #fff8e8; }
+.xmas .btn-primary { background-color: var(--xm-red); }
+.xmas #hire .bg-accent [class*='text-black/'], .xmas main .bg-accent [class*='text-black/'] { color: rgb(255 248 232 / .9); }
+.xmas #hire .bg-black { background-color: #0a2a1b; }
+.xmas #hire .decoration-black\/30 { text-decoration-color: rgb(255 248 232 / .5); }
+.xmas .bg-accent strong { color: #fff8e8; }
+.xmas .hover\:bg-accent:hover { color: #fff8e8; background-color: var(--xm-red); }
+/* small labels go gold: easier to read than small red text */
+.xmas .date.text-accent, .xmas .font-mono.text-accent, .xmas .font-mono .text-accent { color: var(--xm-gold); }
+.xmas .font-mono > .bg-accent { background-color: var(--xm-gold); }
+.xmas ::selection { background: var(--xm-red); color: #fff8e8; }
+.xmas #process li > span.rounded-full { background-color: rgb(var(--accent)) !important; }
+.xmas [aria-roledescription='carousel'] button.bg-accent { box-shadow: 0 0 0 6px rgba(0, 0, 0, .22), 0 12px 30px rgba(0, 0, 0, .5); }
+.xmas .wr-pol::before { background: url('/christmas/plaid.webp') center / 90px; }
+
+/* ---- snow ---- */
+.xm-snow { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; }
+
+/* ---- string lights under the top bar ---- */
+.xm-lights { position: absolute; left: 0; right: 0; top: 100%; height: 28px; overflow: hidden; white-space: nowrap; pointer-events: none; font-size: 0; }
+.xm-lights svg { display: inline-block; }
+.xm-lights g { animation: xm-twinkle 3.2s ease-in-out infinite; }
+.xm-lights g path { fill: var(--c); }
+@keyframes xm-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .38; } }
+
+/* ---- stickers ---- */
+.xmas [data-xm-host]:not(header):not(.absolute):not(.sticky) { position: relative; }
+.xm-st {
+  position: absolute; z-index: 5; display: block; pointer-events: none; user-select: none;
+  width: var(--dw); left: var(--dleft, auto); right: var(--dright, auto); top: var(--dtop, auto); bottom: var(--dbottom, auto);
+  margin-left: var(--dmarginLeft, 0); transform: rotate(var(--rot));
+}
+.xm-st img { display: block; width: 100%; max-width: none; height: auto; filter: drop-shadow(0 5px 9px rgba(0, 0, 0, .38)); }
+.xm-bob { animation: xm-bob 4.5s ease-in-out infinite; }
+@keyframes xm-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+.xm-start, .xm-end { transition: opacity .45s, translate .6s cubic-bezier(.2, .7, .1, 1); }
+.xm-scrolled .xm-start, html:not(.xm-settled) .xm-end { opacity: 0; translate: 0 26px; }
+
+@media (max-width: 1023px) {
+  .xm-st { width: var(--mw); left: var(--mleft, auto); right: var(--mright, auto); top: var(--mtop, auto); bottom: var(--mbottom, auto); margin-left: 0; }
+  .xm-desk { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .xm-wide { display: none; } }

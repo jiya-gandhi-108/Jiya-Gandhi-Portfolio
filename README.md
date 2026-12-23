@@ -60,3 +60,13 @@ Everything is hardcoded — edit, commit, and redeploy:
   "generating" placeholder for a few seconds until the capture is ready.
 - My Coding World is scroll-driven: `PER` (vh of scroll per project) in `src/components/CodingWorld.jsx`.
 - "Projects I've delivered" rows alternate dark / light boxes automatically.
+
+## Christmas theme (temporary)
+
+Snow, string lights, stickers and a red / green palette laid over the normal site. It turns itself off after the dates in
+`src/christmas/schedule.js` (IST); outside them none of its code or images load.
+
+- **Switch back early:** set `MODE = 'off'` in `src/christmas/schedule.js`.
+- **Preview:** add `?christmas=on` or `?christmas=off` to the URL.
+- **Remove it completely:** `git revert` the "Add temporary Christmas theme" commit.
+- **Untouched original:** branch `original-portfolio`.
