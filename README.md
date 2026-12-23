@@ -63,7 +63,7 @@ Everything is hardcoded — edit, commit, and redeploy:
 
 ## Christmas theme (temporary)
 
-Snow, string lights, stickers and a red / green palette laid over the normal site. It turns itself off after the dates in
+Snow, stickers, Christmas portraits and a green / red / gold palette laid over the normal site. It turns itself off after the dates in
 `src/christmas/schedule.js` (IST); outside them none of its code or images load.
 
 - **Switch back early:** set `MODE = 'off'` in `src/christmas/schedule.js`.

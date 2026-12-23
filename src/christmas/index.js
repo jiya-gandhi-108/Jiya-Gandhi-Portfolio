@@ -1,4 +1,4 @@
-// The whole Christmas theme. It only adds things on top of the page (a class on <html>, snow, lights
+// The whole Christmas theme. It only adds things on top of the page (a class on <html>, snow, portraits
 // and stickers), so stop() leaves the normal portfolio exactly as it was.
 import './christmas.css'
 import { STICKERS } from './stickers'
@@ -6,7 +6,6 @@ import { startSnow } from './snow'
 import { christmasOn } from './schedule'
 
 const root = document.documentElement
-const COLORS = ['#ff4b3e', '#ffc857', '#3fbf6f', '#fff3d6']
 
 function sticker(s) {
   const el = document.createElement('span')
@@ -29,20 +28,22 @@ function sticker(s) {
   return el
 }
 
-// string lights that hang from the top bar
-function lights() {
-  const n = 30, step = 48, w = n * step
-  let wire = 'M0 2', bulbs = ''
-  for (let i = 0; i < n; i++) {
-    const x = i * step
-    wire += ` Q${x + step / 2} 17 ${x + step} 2`
-    bulbs += `<g style="--c:${COLORS[i % 4]};animation-delay:${-((i * 7) % 10) * 0.32}s"><rect x="${x + 21.5}" y="8" width="5" height="5" rx="1" fill="#20392c"/><path d="M${x + 24} 12c4 3 4.6 7 0 12c-4.6-5-4-9 0-12z"/></g>`
-  }
+// Three Christmas portraits stacked where the normal hero photo is. The hero moves and scales its
+// photo as you scroll, so the stack copies that position every time it changes.
+function portraits(photo) {
   const el = document.createElement('div')
-  el.className = 'xm-lights'
+  el.className = `${photo.className} xm-me`
   el.setAttribute('aria-hidden', 'true')
-  const svg = `<svg width="${w}" height="28" viewBox="0 0 ${w} 28"><path d="${wire}" fill="none" stroke="#2f5140" stroke-width="1.6"/>${bulbs}</svg>`
-  el.innerHTML = svg + svg
+  ;[1, 2, 3].forEach((n) => {
+    const img = new Image()
+    img.alt = ''
+    img.draggable = false
+    img.src = `/christmas/jiya-${n}.webp`
+    el.appendChild(img)
+  })
+  const follow = () => { el.style.cssText = photo.style.cssText }
+  follow()
+  new MutationObserver(follow).observe(photo, { attributes: true, attributeFilter: ['style'] })
   return el
 }
 
@@ -50,7 +51,7 @@ export function start() {
   root.classList.add('xmas')
   const meta = document.querySelector('meta[name="theme-color"]')
   const oldColor = meta?.content
-  if (meta) meta.content = '#06170f'
+  if (meta) meta.content = '#0f5239'
   const stopSnow = startSnow()
   const added = new Set()
 
@@ -65,8 +66,7 @@ export function start() {
   const place = () => {
     added.forEach((el) => { if (!el.isConnected) added.delete(el) })
     STICKERS.forEach((s, i) => document.querySelectorAll(s.on).forEach((host) => addTo(host, String(i), () => sticker(s))))
-    const bar = document.querySelector('header.fixed')
-    if (bar) addTo(bar, 'lights', lights)
+    document.querySelectorAll('#top img[src*="jiya-cutout"]').forEach((photo) => addTo(photo.parentElement, 'me', () => portraits(photo)))
   }
   // pages mount and unmount as you navigate, so look again whenever the page changes
   let raf = 0
@@ -79,8 +79,8 @@ export function start() {
     const hero = document.getElementById('top')
     if (!hero) return
     const p = -hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - window.innerHeight)
-    root.classList.toggle('xm-scrolled', p > 0.08)
-    root.classList.toggle('xm-settled', p > 0.62)
+    root.classList.toggle('xm-scrolled', p > 0.1) // photo 1 -> 2
+    root.classList.toggle('xm-settled', p > 0.62) // content has arrived on the right: photo 2 -> 3
   }
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })

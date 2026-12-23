@@ -1,43 +1,44 @@
 /* Every rule starts with .xmas (or .xm-), so nothing here can touch the normal portfolio. */
 
-/* ---- colours: pine green night, snow cream, holly red, a little gold ---- */
+/* ---- colours: Christmas green, snow cream, gold type, holly red surfaces ---- */
 html.xmas {
-  --bg: 6 23 15;
-  --graphite: 11 36 24;
-  --ink: 255 248 232;
-  --muted: 150 172 156;
-  --line: 34 68 49;
-  --accent: 246 64 56;
+  --bg: 15 82 57;        /* Christmas green */
+  --graphite: 22 100 71; /* lighter green panels */
+  --ink: 255 249 235;    /* snow */
+  --muted: 178 211 194;
+  --line: 45 124 92;
+  --accent: 255 204 77;  /* gold */
   --light: 255 247 230;
-  --xm-red: #c4202c;
-  --xm-gold: #f5c667;
+  --xm-red: #d3202e;
 }
 /* solid red surfaces take cream text */
 .xmas .bg-accent:not(.h-1):not(.h-1\.5):not(.h-2) { background-color: var(--xm-red); }
 .xmas .bg-accent.text-black, .xmas .btn-primary, .xmas .bg-accent .text-black { color: #fff8e8; }
 .xmas .btn-primary { background-color: var(--xm-red); }
 .xmas #hire .bg-accent [class*='text-black/'], .xmas main .bg-accent [class*='text-black/'] { color: rgb(255 248 232 / .9); }
-.xmas #hire .bg-black { background-color: #0a2a1b; }
+.xmas #hire .bg-black { background-color: rgb(var(--bg)); }
 .xmas #hire .decoration-black\/30 { text-decoration-color: rgb(255 248 232 / .5); }
 .xmas .bg-accent strong { color: #fff8e8; }
 .xmas .hover\:bg-accent:hover { color: #fff8e8; background-color: var(--xm-red); }
-/* small labels go gold: easier to read than small red text */
-.xmas .date.text-accent, .xmas .font-mono.text-accent, .xmas .font-mono .text-accent { color: var(--xm-gold); }
-.xmas .font-mono > .bg-accent { background-color: var(--xm-gold); }
 .xmas ::selection { background: var(--xm-red); color: #fff8e8; }
 .xmas #process li > span.rounded-full { background-color: rgb(var(--accent)) !important; }
 .xmas [aria-roledescription='carousel'] button.bg-accent { box-shadow: 0 0 0 6px rgba(0, 0, 0, .22), 0 12px 30px rgba(0, 0, 0, .5); }
+/* the project map becomes a red section, so the page is not green all the way down */
+.xmas .wr { --graphite: 171 25 38; --line: 205 62 72; }
 .xmas .wr-pol::before { background: url('/christmas/plaid.webp') center / 90px; }
 
 /* ---- snow ---- */
 .xm-snow { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; }
 
-/* ---- string lights under the top bar ---- */
-.xm-lights { position: absolute; left: 0; right: 0; top: 100%; height: 28px; overflow: hidden; white-space: nowrap; pointer-events: none; font-size: 0; }
-.xm-lights svg { display: inline-block; }
-.xm-lights g { animation: xm-twinkle 3.2s ease-in-out infinite; }
-.xm-lights g path { fill: var(--c); }
-@keyframes xm-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .38; } }
+/* ---- hero: no box, and the Christmas portraits ---- */
+.xmas #top > .sticky > div { border-color: transparent; border-radius: 0; background: transparent; }
+.xmas #top img[src*='jiya-cutout'] { visibility: hidden; }
+.xm-me { aspect-ratio: 600 / 697; }
+.xm-me img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; opacity: 0; transition: opacity .3s ease .12s; }
+/* the incoming photo fades in on top while the old one stays put, so she never turns see-through */
+.xmas:not(.xm-scrolled) .xm-me img:nth-child(1),
+.xmas.xm-scrolled:not(.xm-settled) .xm-me img:nth-child(2),
+.xmas.xm-settled .xm-me img:nth-child(3) { opacity: 1; z-index: 1; transition: opacity .22s ease; }
 
 /* ---- stickers ---- */
 .xmas [data-xm-host]:not(header):not(.absolute):not(.sticky) { position: relative; }
@@ -57,3 +58,6 @@ html.xmas {
   .xm-desk { display: none; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) { .xm-wide { display: none; } }
+/* thin progress lines stay gold, and quiet text is lifted a little for the brighter green */
+.xmas #process span.bg-accent, .xmas #experience span.w-\[2px\].bg-accent { background-color: rgb(var(--accent)); }
+.xmas :is(.text-ink\/55, .text-ink\/60, .text-ink\/65, .text-ink\/70) { color: rgb(var(--ink) / .82); }
