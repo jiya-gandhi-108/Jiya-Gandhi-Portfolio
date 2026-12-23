@@ -51,7 +51,7 @@ export function start() {
   root.classList.add('xmas')
   const meta = document.querySelector('meta[name="theme-color"]')
   const oldColor = meta?.content
-  if (meta) meta.content = '#0f5239'
+  if (meta) meta.content = '#0b3524'
   const stopSnow = startSnow()
   const added = new Set()
 

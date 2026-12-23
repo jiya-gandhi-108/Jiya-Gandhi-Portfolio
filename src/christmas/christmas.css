@@ -2,11 +2,11 @@
 
 /* ---- colours: Christmas green, snow cream, gold type, holly red surfaces ---- */
 html.xmas {
-  --bg: 15 82 57;        /* Christmas green */
-  --graphite: 22 100 71; /* lighter green panels */
+  --bg: 11 53 36;        /* Christmas green */
+  --graphite: 17 69 48; /* lighter green panels */
   --ink: 255 249 235;    /* snow */
-  --muted: 178 211 194;
-  --line: 45 124 92;
+  --muted: 166 194 178;
+  --line: 38 94 69;
   --accent: 255 204 77;  /* gold */
   --light: 255 247 230;
   --xm-red: #d3202e;
