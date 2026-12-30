@@ -4,6 +4,7 @@ import { profile } from './lib/data'
 import Portfolio from './pages/Portfolio'
 import ProjectDetail from './pages/ProjectDetail'
 import JourneyDetail from './pages/JourneyDetail'
+import OutreachGuide from './pages/OutreachGuide'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
           <Route path="/" element={<Portfolio />} />
           <Route path="/project/:id" element={<ProjectDetail />} />
           <Route path="/journey/:id" element={<JourneyDetail />} />
+          <Route path="/ai" element={<OutreachGuide />} />
           <Route path="*" element={<Portfolio />} />
         </Routes>
       </div>
