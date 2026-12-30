@@ -14,14 +14,20 @@ const TEXT = prompt.trim()
 const PREVIEW = TEXT.split('\n\n').slice(0, 2) // opening paragraphs only, so the box never grows with the prompt
 const MEETING = 'https://cal.com/jiya-gandhi-onxzsn/15min'
 const INSTAGRAM = 'https://www.instagram.com/jiya.codes'
+const REEL = 'https://www.instagram.com/reel/Dhkd242JKCZ/'
 
-// Short silent loop from the reel, so people can see they landed on the right page.
+// Short silent loop from the reel, so people can see they landed on the right page. Opens the full reel on Instagram.
 function ReelPreview() {
   const reduce = useReducedMotion()
   return (
-    <video src="/videos/outreach-reel.mp4" poster="/videos/outreach-reel.jpg" autoPlay={!reduce} controls={!!reduce} muted loop playsInline preload="metadata"
-      aria-label="Silent preview of the reel: Jiya talking about how AI does her client outreach"
-      className="aspect-[9/16] w-full rounded-xl border border-ink/20 bg-graphite object-cover shadow-[0_24px_60px_rgba(0,0,0,0.6)] sm:rounded-2xl" />
+    <a href={REEL} target="_blank" rel="noreferrer" aria-label="Watch the full reel on Instagram"
+      className="group relative block overflow-hidden rounded-xl border border-ink/20 bg-graphite shadow-[0_24px_60px_rgba(0,0,0,0.6)] transition-colors hover:border-accent sm:rounded-2xl">
+      <video src="/videos/outreach-reel.mp4" poster="/videos/outreach-reel.jpg" autoPlay={!reduce} muted loop playsInline preload="metadata" aria-hidden tabIndex={-1}
+        className="pointer-events-none block aspect-[9/16] w-full object-cover" />
+      <span className="absolute inset-x-2 bottom-2 flex items-center justify-center gap-1 rounded-full bg-black/80 px-2 py-1.5 text-xs font-600 text-ink transition-colors group-hover:bg-accent group-hover:text-black sm:inset-x-3 sm:bottom-3 sm:py-2 sm:text-sm">
+        Watch reel <ArrowUpRight aria-hidden size={14} strokeWidth={2.5} />
+      </span>
+    </a>
   )
 }
 
