@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, Check, Copy } from 'lucide-react'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
@@ -6,10 +7,10 @@ import { FadeUp, MaskHeading } from '../components/Motion'
 import { profile } from '../lib/data'
 import prompt from '../data/outreach-prompt.txt?raw'
 
-// The page people get by DM after commenting "AI" on the outreach reel: /ai
+// The page people get by DM after commenting "AI" on the outreach reel: /reel/outreach-setup
 // Edit the prompt itself in src/data/outreach-prompt.txt.
 const TEXT = prompt.trim()
-const PREVIEW = TEXT.split('\n')[0] // first paragraph only, so the box never grows with the prompt
+const PREVIEW = TEXT.split('\n\n').slice(0, 2) // opening paragraphs only, so the box never grows with the prompt
 const MEETING = 'https://cal.com/jiya-gandhi-onxzsn/15min'
 const INSTAGRAM = 'https://www.instagram.com/jiya.codes'
 
@@ -48,6 +49,16 @@ function CopyButton({ onResult, className = '' }) {
       {done ? <Check size={17} strokeWidth={2.5} /> : <Copy size={17} strokeWidth={2.5} />}
       <span aria-live="polite">{done ? 'Copied' : 'Copy prompt'}</span>
     </button>
+  )
+}
+
+// Short silent loop from the reel, so people can see they landed on the right page.
+function ReelPreview() {
+  const reduce = useReducedMotion()
+  return (
+    <video src="/videos/outreach-reel.mp4" poster="/videos/outreach-reel.jpg" autoPlay={!reduce} controls={!!reduce} muted loop playsInline preload="metadata"
+      aria-label="Silent preview of the reel: Jiya talking about how AI does her client outreach"
+      className="aspect-[9/16] w-full rounded-xl border border-ink/20 bg-graphite object-cover shadow-[0_24px_60px_rgba(0,0,0,0.6)] sm:rounded-2xl" />
   )
 }
 
@@ -170,23 +181,27 @@ export default function OutreachGuide() {
   return (
     <>
       <Nav profile={profile} />
-      <main className="wrap max-w-5xl pb-10 pt-28 sm:pt-36">
-        <MaskHeading as="h1" text="The prompt that finds my clients" accent={[4, 5]}
-          className="max-w-[12ch] font-display text-[clamp(2.9rem,9.5vw,6.5rem)] font-900 uppercase leading-[0.9] tracking-[-0.04em] text-ink" />
-        <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/80">
-          One Claude scheduled task finds businesses, writes each one a personal email and tracks who replied. You read the batch and say “send all”. Here’s the full setup.
-        </p>
+      <main className="wrap max-w-5xl pb-10 pt-24 sm:pt-36">
+        {/* heading left, reel preview top right (phones too) */}
+        <div className="grid grid-cols-[minmax(0,1fr)_7.5rem] gap-x-4 gap-y-7 sm:grid-cols-[minmax(0,1fr)_13rem] sm:gap-x-10 lg:grid-cols-[minmax(0,1fr)_15.5rem] lg:gap-x-14">
+          <MaskHeading as="h1" text="The prompt that finds my clients" accent={[4, 5]}
+            className="self-center font-display text-[clamp(2.3rem,8.2vw,6rem)] font-900 uppercase leading-[0.92] tracking-[-0.04em] text-ink sm:self-end" />
+          <div className="sm:row-span-2"><ReelPreview /></div>
+          <p className="col-span-2 max-w-xl text-lg leading-relaxed text-ink/80 sm:col-span-1">
+            One Claude scheduled task finds businesses, writes each one a personal email and tracks who replied. You read the batch and say “send all”. Here’s the full setup.
+          </p>
+        </div>
 
         {/* the prompt: fixed preview, full text only on copy */}
         <section id="prompt" aria-label="The prompt" className="mt-10 overflow-hidden rounded-2xl border border-accent/60 bg-graphite">
-          <div className="p-5 sm:p-7">
-            <p className="font-mono text-[15px] leading-relaxed text-ink sm:text-base">
-              {PREVIEW} <span className="text-muted">[…]</span>
-            </p>
+          <div className="flex items-center justify-between gap-4 border-b border-line py-3 pl-5 pr-3 sm:py-4 sm:pl-7 sm:pr-5">
+            <h2 className="font-display text-lg font-700 leading-tight text-ink sm:text-xl">The prompt</h2>
+            <CopyButton onResult={onResult} className="shrink-0" />
           </div>
-          <div className="flex flex-col gap-4 border-t border-line p-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-            <p className="text-sm text-ink/65">That’s just the first line. The button copies the full prompt.</p>
-            <CopyButton onResult={onResult} className="w-full shrink-0 sm:w-auto" />
+          <div className="space-y-4 p-5 font-mono text-[15px] leading-relaxed text-ink sm:p-7 sm:text-base">
+            <p>{PREVIEW[0]}</p>
+            <p>{PREVIEW[1]} <span className="text-muted">[…]</span></p>
+            <p className="font-sans text-sm text-ink/65">This is just the start. The button copies the full prompt.</p>
           </div>
           {failed && (
             <div className="border-t border-line p-5 sm:px-7">

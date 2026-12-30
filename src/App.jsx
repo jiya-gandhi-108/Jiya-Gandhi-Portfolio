@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom'
 import FloatingContact from './components/FloatingContact'
 import { profile } from './lib/data'
 import Portfolio from './pages/Portfolio'
@@ -15,7 +15,8 @@ export default function App() {
           <Route path="/" element={<Portfolio />} />
           <Route path="/project/:id" element={<ProjectDetail />} />
           <Route path="/journey/:id" element={<JourneyDetail />} />
-          <Route path="/ai" element={<OutreachGuide />} />
+          <Route path="/reel/outreach-setup" element={<OutreachGuide />} />
+          <Route path="/ai" element={<Navigate to="/reel/outreach-setup" replace />} />
           <Route path="*" element={<Portfolio />} />
         </Routes>
       </div>

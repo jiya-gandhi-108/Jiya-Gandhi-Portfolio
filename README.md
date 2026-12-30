@@ -15,7 +15,7 @@ Fully static — no database, no environment variables. All content lives in the
 - Detail pages at **`/project/:id`** and **`/journey/:id`**. Fully responsive.
 
 ## Routes
-`/` home · `/project/:id` project detail · `/journey/:id` experience detail · `/ai` client outreach guide for the Instagram DM link
+`/` home · `/project/:id` project detail · `/journey/:id` experience detail · `/reel/outreach-setup` client outreach guide for the Instagram DM link
 (prompt text: `src/data/outreach-prompt.txt`, link preview: `vite.config.js`)
 
 ## Run it
