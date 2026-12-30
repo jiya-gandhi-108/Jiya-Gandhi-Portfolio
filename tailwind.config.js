@@ -8,6 +8,10 @@ export default {
         display: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        // the two Instagram guides only: same fonts as the @jiya.codes carousels
+        play: ['"Bricolage Grotesque"', '"Inter Tight"', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        hand: ['Caveat', '"Segoe Print"', 'cursive'],
       },
       colors: {
         bg: 'rgb(var(--bg) / <alpha-value>)',

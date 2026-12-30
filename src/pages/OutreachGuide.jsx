@@ -4,7 +4,8 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import CopyButton from '../components/CopyButton'
-import { FadeUp, MaskHeading } from '../components/Motion'
+import { FadeUp } from '../components/Motion'
+import { Mark, playTitle, Serif, Squiggle, Sticker } from '../components/Playful'
 import { profile } from '../lib/data'
 import prompt from '../data/outreach-prompt.txt?raw'
 
@@ -51,6 +52,7 @@ const details = [
 const steps = [
   {
     title: 'Connect Gmail and Google Sheets',
+    sticker: ['mascot-laptop', 5],
     body: (
       <>
         <p>Open <A href="https://claude.ai/plugins">Plugins in Claude</A>, search for <B>Gmail</B>, connect it and sign in to Google. Do the same for <B>Google Sheets</B>. They are two separate connections.</p>
@@ -60,10 +62,12 @@ const steps = [
   },
   {
     title: 'Make a blank Google Sheet',
+    sticker: ['cat-paper', -5],
     body: <p>Open <A href="https://sheets.new">sheets.new</A>, name it “Client outreach” and copy its link. Leave it empty. Claude adds the columns on the first run and keeps every lead, reply and follow-up in it.</p>,
   },
   {
     title: 'Copy the prompt and fill in your details',
+    sticker: ['focus', 4],
     body: (
       <>
         <p>Paste it into your notes app first. Near the top there is a part called <B>MY DETAILS</B>. Replace everything in [square brackets] with your own info and leave the rest as it is.</p>
@@ -80,6 +84,7 @@ const steps = [
   },
   {
     title: 'Create the scheduled task',
+    sticker: ['mascot-coffee', -4],
     body: (
       <>
         <p>Open <A href="https://claude.ai/scheduled-task">Scheduled in Claude</A>, then choose <B>New task</B> and <B>Set up manually</B>. A laptop is easiest for this one.</p>
@@ -98,15 +103,17 @@ const steps = [
   },
   {
     title: 'Run it once while you watch',
+    sticker: ['jiya-shock', 0],
     body: (
       <>
-        <p>Open the task and press <B>Run</B>. You should get three emails, with nothing sent yet. Read them like the client would. If they sound off, make “What I offer” and “True facts” more specific and run it again.</p>
+        <p>Open the task and press <B>Run</B>. You should get three emails, <Mark>with nothing sent yet</Mark>. Read them like the client would. If they sound off, make “What I offer” and “True facts” more specific and run it again.</p>
         <p>Happy with them? Edit the task and raise <B>Emails per day</B> to 10. Go up slowly from there, because a sudden jump in cold emails can land you in spam.</p>
       </>
     ),
   },
   {
     title: 'Reply “send all” each morning',
+    sticker: ['duck', -4],
     body: (
       <>
         <p>Open the day’s run, read the batch, then answer in that chat. These all work:</p>
@@ -153,18 +160,21 @@ export default function OutreachGuide() {
       <main className="wrap max-w-5xl pb-10 pt-24 sm:pt-36">
         {/* heading left, reel preview top right (phones too) */}
         <div className="grid grid-cols-[minmax(0,1fr)_7.5rem] gap-x-4 gap-y-7 sm:grid-cols-[minmax(0,1fr)_13rem] sm:gap-x-10 lg:grid-cols-[minmax(0,1fr)_15.5rem] lg:gap-x-14">
-          <MaskHeading as="h1" text="The prompt that finds my clients" accent={[4, 5]}
-            className="self-center font-display text-[clamp(2.3rem,8.2vw,6rem)] font-900 uppercase leading-[0.92] tracking-[-0.04em] text-ink sm:self-end" />
-          <div className="sm:row-span-2"><ReelPreview /></div>
+          <h1 className={`${playTitle} self-center text-[clamp(2.3rem,8.4vw,6rem)] sm:self-end`}>The prompt that finds <Serif>my clients</Serif></h1>
+          <div className="relative sm:row-span-2">
+            <div className="rotate-2"><ReelPreview /></div>
+            <Sticker eager name="freelancer" rot={-8} className="pointer-events-none absolute -left-8 -top-7 w-[4.5rem] sm:-left-16 sm:-top-10 sm:w-32" />
+            <Sticker eager name="claude" rot={-7} className="pointer-events-none absolute -right-3 -top-3 w-20 sm:-right-8 sm:-top-5 sm:w-36" />
+          </div>
           <p className="col-span-2 max-w-xl text-lg leading-relaxed text-ink/80 sm:col-span-1">
             One Claude scheduled task finds businesses, writes each one a personal email and tracks who replied. You read the batch and say “send all”. Here’s the full setup.
           </p>
         </div>
 
         {/* the prompt: fixed preview, full text only on copy */}
-        <section id="prompt" aria-label="The prompt" className="mt-10 overflow-hidden rounded-2xl border border-accent/60 bg-graphite">
+        <section id="prompt" aria-label="The prompt" className="mt-14 overflow-hidden rounded-3xl border border-accent/60 bg-graphite">
           <div className="flex items-center justify-between gap-4 border-b border-line py-3 pl-5 pr-3 sm:py-4 sm:pl-7 sm:pr-5">
-            <h2 className="font-display text-lg font-700 leading-tight text-ink sm:text-xl">The prompt</h2>
+            <h2 className="font-play text-xl font-700 leading-tight text-ink sm:text-2xl">The prompt</h2>
             <CopyButton text={TEXT} label="Copy prompt" onResult={onResult} className="shrink-0" />
           </div>
           <div className="space-y-4 p-5 font-mono text-[15px] leading-relaxed text-ink sm:p-7 sm:text-base">
@@ -182,31 +192,39 @@ export default function OutreachGuide() {
 
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-base text-ink/75"><B>You need:</B> a paid Claude plan, a Gmail account and a meeting link.</p>
-          <a href="#setup" className="inline-flex items-center gap-2 font-display text-base font-700 uppercase text-ink transition-colors hover:text-accent">Set it up <ArrowDown size={18} strokeWidth={2.5} className="text-accent" /></a>
+          <a href="#setup" className="inline-flex items-center gap-2 font-play text-lg font-700 text-ink transition-colors hover:text-accent">Set it up <ArrowDown size={18} strokeWidth={2.5} className="text-accent" /></a>
         </div>
 
         <section id="setup" className="mt-24 sm:mt-32">
-          <MaskHeading text="Set it up" accent={[2]} />
+          <h2 className={`${playTitle} text-5xl sm:text-7xl`}>Set it <Serif>up</Serif></h2>
+          <Squiggle className="mt-5" />
           <ol className="mt-10">
             {steps.map((s, i) => (
-              <li key={s.title} className="grid gap-4 border-t border-line py-9 md:grid-cols-[6rem_1fr] md:gap-8 md:py-11">
-                <span aria-hidden className="font-display text-5xl font-900 leading-none tracking-[-0.04em] text-accent md:text-6xl">{i + 1}</span>
+              <li key={s.title} className={`grid gap-x-10 gap-y-5 py-10 md:grid-cols-[minmax(0,1fr)_12.5rem] md:py-14 ${i ? 'border-t border-dashed border-ink/20' : ''}`}>
                 <div className="min-w-0">
-                  <h3 className="h-card text-2xl sm:text-3xl">{s.title}</h3>
-                  <div className="mt-4 max-w-2xl space-y-3 text-base leading-relaxed text-ink/75 sm:text-[17px]">{s.body}</div>
+                  <div className="flex items-end justify-between gap-4">
+                    <span className="block w-fit -rotate-2 rounded-md bg-accent px-3 py-1.5 font-hand text-3xl font-700 leading-none text-black">step {i + 1}</span>
+                    <Sticker name={s.sticker[0]} rot={s.sticker[1]} className="w-24 md:hidden" />
+                  </div>
+                  <h3 className="mt-4 font-play text-3xl font-700 leading-[1.05] tracking-[-0.03em] text-ink sm:text-[2.6rem]">{s.title}</h3>
+                  <div className="mt-4 max-w-2xl space-y-3 text-base leading-relaxed text-ink/80 sm:text-[17px]">{s.body}</div>
                   {i === 2 && <CopyButton text={TEXT} label="Copy prompt" onResult={onResult} className="mt-6" />}
                 </div>
+                <Sticker name={s.sticker[0]} rot={s.sticker[1]} className="hidden w-full self-center md:block" />
               </li>
             ))}
           </ol>
         </section>
 
         <section className="mt-16 sm:mt-24">
-          <h2 className="h-card text-3xl sm:text-5xl">If something’s off</h2>
+          <div className="flex items-end justify-between gap-5">
+            <div><h2 className={`${playTitle} text-4xl sm:text-6xl`}>If something’s <Serif>off</Serif></h2><Squiggle className="mt-4" /></div>
+            <Sticker name="frog" rot={4} className="w-32 shrink-0 sm:w-56" />
+          </div>
           <div className="mt-8 border-t border-line">
             {fixes.map(([q, a]) => (
               <details key={q} className="group border-b border-line">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-display text-lg font-700 text-ink transition-colors hover:text-accent sm:text-xl [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-play text-lg font-700 leading-snug text-ink transition-colors hover:text-accent sm:text-xl [&::-webkit-details-marker]:hidden">
                   {q}<span aria-hidden className="text-2xl leading-none text-accent transition-transform group-open:rotate-45">+</span>
                 </summary>
                 <p className="max-w-2xl pb-6 text-base leading-relaxed text-ink/75">{a}</p>
@@ -215,8 +233,9 @@ export default function OutreachGuide() {
           </div>
         </section>
 
-        <FadeUp className="mt-20 rounded-2xl bg-accent p-7 text-black sm:p-11">
-          <h2 className="font-display text-3xl font-900 uppercase leading-[0.95] tracking-[-0.03em] sm:text-5xl">Want one built for your business?</h2>
+        <FadeUp className="relative mt-28 rounded-3xl bg-accent p-7 pt-16 text-black sm:p-11 md:pr-80">
+          <Sticker name="cat-money" rot={6} className="absolute -top-14 right-5 w-32 md:-top-6 md:right-10 md:w-60" />
+          <h2 className="font-play text-4xl font-800 leading-[0.98] tracking-[-0.04em] sm:text-6xl">Want one built for your business?</h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-black/80 sm:text-lg">I build AI agents and automations like this for clients. Tell me what eats your time and we’ll see if it can run itself.</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a href={MEETING} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-3 font-display text-sm font-700 uppercase tracking-[0.04em] text-ink transition-transform hover:-translate-y-0.5">Book a 15-minute call <ArrowUpRight size={17} /></a>

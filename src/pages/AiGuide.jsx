@@ -3,7 +3,8 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import CopyButton from '../components/CopyButton'
-import { FadeUp, MaskHeading } from '../components/Motion'
+import { FadeUp } from '../components/Motion'
+import { Bubble, Mark, Note, playTitle, Serif, Squiggle, Sticker, Sticky } from '../components/Playful'
 import { profile } from '../lib/data'
 import starter from '../data/rag-starter.txt?raw'
 
@@ -29,14 +30,24 @@ const A = ({ href, children }) => (
 )
 const B = ({ children }) => <strong className="font-600 text-ink">{children}</strong>
 const Code = ({ children }) => <code className="rounded bg-ink/10 px-1.5 py-0.5 font-mono text-[0.88em] text-ink">{children}</code>
-const H3 = ({ children }) => <h3 className="!mt-12 font-display text-xl font-700 leading-tight tracking-[-0.01em] text-ink sm:text-2xl">{children}</h3>
+const H3 = ({ children }) => <h3 className="!mt-12 font-play text-2xl font-700 leading-tight tracking-[-0.02em] text-ink sm:text-3xl">{children}</h3>
 
-function Section({ id, title, line, children }) {
+// `side` = [sticker, tilt, handwritten line]. It sits by the heading on phones and follows along on the right on desktop.
+function Section({ id, title, line, side: [name, rot, caption], children }) {
   return (
-    <section id={id} className="border-t border-line py-14 md:py-20">
-      <h2 className="h-card text-[2rem] sm:text-5xl">{title}</h2>
-      <p className="mt-5 max-w-3xl font-display text-xl font-600 leading-snug text-ink sm:text-2xl">{line}</p>
-      <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-ink/75 sm:text-[17px]">{children}</div>
+    <section id={id} className="grid gap-x-12 py-12 md:grid-cols-[minmax(0,1fr)_12.5rem] md:py-20 lg:gap-x-16 lg:grid-cols-[minmax(0,1fr)_14.5rem]">
+      <div className="min-w-0">
+        <div className="flex items-end justify-between gap-4">
+          <div className="min-w-0">
+            <h2 className={`${playTitle} text-[2.35rem] sm:text-6xl`}>{title}</h2>
+            <Squiggle className="mt-4" />
+          </div>
+          <Sticker name={name} rot={rot} className="w-24 shrink-0 sm:w-32 md:hidden" />
+        </div>
+        <p className="mt-6 max-w-2xl font-serif text-[1.75rem] italic leading-[1.15] text-ink sm:text-4xl">{line}</p>
+        <div className="mt-7 space-y-4 text-base leading-relaxed text-ink/80 sm:text-[17px]">{children}</div>
+      </div>
+      <div className="hidden md:block"><Sticky name={name} rot={rot} caption={caption} className="sticky top-32" /></div>
     </section>
   )
 }
@@ -49,9 +60,9 @@ function Flow({ label, steps }) {
         {steps.map(([name, note], i) => (
           <li key={name} className="flex flex-col gap-2 sm:min-w-0 sm:flex-1 sm:flex-row sm:items-center">
             {i > 0 && <><ArrowDown aria-hidden size={16} className="ml-5 shrink-0 text-accent sm:hidden" /><ArrowRight aria-hidden size={16} className="hidden shrink-0 text-accent sm:block" /></>}
-            <div className="h-full w-full min-w-0 rounded-xl border border-line bg-graphite px-4 py-3 sm:px-3.5">
-              <p className="font-display text-[15px] font-700 leading-tight text-ink">{name}</p>
-              <p className="mt-1 text-sm leading-snug text-ink/65">{note}</p>
+            <div className={`h-full w-full min-w-0 rounded-2xl px-4 py-3 sm:px-3 ${i === steps.length - 1 ? 'bg-accent text-black' : 'border border-line bg-graphite text-ink'}`}>
+              <p className="font-play text-[15px] font-700 leading-tight">{name}</p>
+              <p className="mt-1 text-sm leading-snug opacity-75">{note}</p>
             </div>
           </li>
         ))}
@@ -79,12 +90,7 @@ const Rows = ({ items }) => (
   </dl>
 )
 
-const StartWith = ({ children }) => (
-  <div className="!mt-10 rounded-2xl border border-accent/60 bg-graphite p-5 sm:p-6">
-    <p className="font-display text-lg font-700 text-accent">Start with this</p>
-    <div className="mt-2 space-y-3 text-ink/85">{children}</div>
-  </div>
-)
+const StartWith = ({ children }) => <Note title="start with this" className="!mt-12 max-w-xl">{children}</Note>
 
 const Terminal = ({ label, text }) => (
   <div className="overflow-hidden rounded-xl border border-line bg-graphite">
@@ -193,32 +199,43 @@ export default function AiGuide() {
       <Nav profile={profile} />
       <main className="wrap max-w-5xl pb-10 pt-24 sm:pt-36">
         {/* heading left, carousel cover right (phones too) */}
-        <div className="grid grid-cols-[minmax(0,1fr)_8rem] gap-x-4 gap-y-7 sm:grid-cols-[minmax(0,1fr)_15rem] sm:gap-x-10 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-x-14">
-          <MaskHeading as="h1" text="How to build better AI applications" accent={[4, 5]}
-            className="self-center font-display text-[clamp(1.75rem,7vw,5rem)] font-900 uppercase leading-[0.94] tracking-[-0.04em] text-ink sm:self-end" />
-          <div className="self-center sm:row-span-2">
+        <div className="grid grid-cols-[minmax(0,1fr)_8rem] gap-x-4 gap-y-8 sm:grid-cols-[minmax(0,1fr)_15rem] sm:gap-x-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-x-16">
+          <h1 className={`${playTitle} self-center text-[clamp(1.95rem,7.4vw,5.4rem)] sm:self-end`}>How to build better <Serif>AI applications</Serif></h1>
+          <div className="relative self-center sm:row-span-2">
             <img src="/assets/ai-guide-cover.jpg" width="1080" height="1350" alt="Carousel cover: Things I learned building AI projects that tutorials never taught me"
-              className="h-auto w-full rounded-xl border border-ink/20 shadow-[0_24px_60px_rgba(0,0,0,0.6)] sm:rounded-2xl" />
+              className="h-auto w-full rotate-3 rounded-xl shadow-[0_24px_60px_rgba(0,0,0,0.6)] sm:rounded-2xl" />
+            <Sticker eager name="chatgpt" rot={-12} className="absolute -left-5 -top-7 w-10 sm:-left-14 sm:-top-14 sm:w-[5.5rem]" />
+            <Sticker eager name="mascot-coffee" rot={6} className="absolute -bottom-6 -right-2 w-20 sm:-bottom-9 sm:-right-8 sm:w-40" />
           </div>
           <p className="col-span-2 max-w-xl text-lg leading-relaxed text-ink/80 sm:col-span-1">
             You commented, so here it is: how AI apps really work, in plain English. Read it top to bottom, or jump to the setup and build one today.
           </p>
         </div>
 
-        <nav aria-label="In this guide" className="mt-12 rounded-2xl border border-line bg-graphite p-5 sm:p-7">
-          <p className="font-display text-lg font-700 text-ink">In this guide</p>
-          <ol className="mt-3 grid gap-x-10 sm:grid-cols-2">
-            {contents.map(([id, name]) => (
-              <li key={id}>
-                <a href={`#${id}`} className="block py-2.5 text-ink/85 transition-colors hover:text-accent">{name}</a>
+        <nav aria-label="In this guide" className="mt-14 sm:mt-20">
+          <p className="font-hand text-3xl font-700 leading-none text-accent">pick where to start</p>
+          <ul className="mt-5 flex flex-wrap gap-2.5 sm:gap-3">
+            {contents.map(([id, name], i) => (
+              <li key={id} className={i % 2 ? 'rotate-1' : '-rotate-1'}>
+                <a href={`#${id}`} className={`block rounded-full px-5 py-3 font-play text-base font-700 leading-none transition-transform hover:-translate-y-0.5 sm:text-lg ${id === 'setup' ? 'bg-accent text-black' : i % 3 === 0 ? 'bg-ink text-black' : 'border border-ink/30 text-ink'}`}>{name}</a>
               </li>
             ))}
-          </ol>
+          </ul>
         </nav>
 
-        <div className="mt-16 sm:mt-24">
-          <Section id="big-picture" title="The big picture" line="An AI model is good with words, but it doesn’t know your business. Your job is to hand it the right information at the right moment.">
+        <div className="mt-10 sm:mt-12">
+          <Section id="big-picture" side={['mascot-cool', -4, 'AI, 100% sure and 100% wrong']} title="The big picture" line="An AI model is good with words, but it doesn’t know your business. Your job is to hand it the right information at the right moment.">
             <p>Ask a model about your refund policy and it can’t know the answer. It has never seen your policy. Often it won’t say so either. It will write something that sounds right.</p>
+            <figure className="!my-9 rounded-3xl border border-line bg-graphite p-4 sm:p-6">
+              <div className="space-y-3">
+                <Bubble from="me">Can I return this after 3 weeks?</Bubble>
+                <p className="pt-2 font-hand text-2xl font-700 leading-none text-ink/80">without your files</p>
+                <Bubble>Of course! You have 30 days to return it.</Bubble>
+                <p className="pt-2 font-hand text-2xl font-700 leading-none text-accent">with your files</p>
+                <Bubble>Sorry, returns close after 14 days. Source: refunds.md</Bubble>
+              </div>
+              <figcaption className="mt-5 text-sm text-ink/65">Same model, same question. The first answer is made up, because nobody gave it the policy.</figcaption>
+            </figure>
             <p>That’s why better prompts only take you so far. A useful AI application has four parts working together:</p>
             <Rows items={[
               ['Your data', 'The files, pages or records that hold the real answers.'],
@@ -229,7 +246,7 @@ export default function AiGuide() {
             <p>Most tutorials only cover the third one. The rest of this guide is about the other three.</p>
           </Section>
 
-          <Section id="rag" title="RAG architecture" line="RAG is an open-book exam. The model looks things up first, then answers.">
+          <Section id="rag" side={['cat-paper', 5, 'one sec, checking the files']} title="RAG architecture" line="RAG is an open-book exam. The model looks things up first, then answers.">
             <p>RAG stands for <B>retrieval-augmented generation</B>. Retrieval means finding the right text. Generation means writing the answer. It runs in two stages.</p>
             <Flow label="Stage 1: prepare your files, and repeat when they change" steps={[
               ['Files', 'PDFs, pages, notes'], ['Chunks', 'Cut into small pieces'], ['Embeddings', 'Turned into numbers'], ['Database', 'Saved for searching'],
@@ -237,7 +254,7 @@ export default function AiGuide() {
             <Flow label="Stage 2: every time someone asks" steps={[
               ['Question', '“Can I get a refund?”'], ['Search', 'Find the closest chunks'], ['Prompt', 'Question plus chunks'], ['Answer', 'Written by the model'],
             ]} />
-            <p>Notice that the model never sees all of your files. It only sees the chunks that search picked. <B>If search picks the wrong ones, even the best model will give a poor answer.</B></p>
+            <p>Notice that the model never sees all of your files. It only sees the chunks that search picked. <Mark>If search picks the wrong ones, even the best model will give a poor answer.</Mark></p>
             <H3>When you don’t need RAG</H3>
             <Bullets items={[
               <><B>Your content is short.</B> If it’s only a few pages, paste all of it into the prompt.</>,
@@ -247,7 +264,7 @@ export default function AiGuide() {
             <StartWith><p>One type of document, one kind of user and one simple search. Get that working before you add anything clever.</p></StartWith>
           </Section>
 
-          <Section id="chunking" title="Chunking and embeddings" line="Chunking decides what can be found. Embeddings decide how it’s found.">
+          <Section id="chunking" side={['cat-grad', -4, 'one idea per chunk, please']} title="Chunking and embeddings" line="Chunking decides what can be found. Embeddings decide how it’s found.">
             <H3>Chunking: cutting files into pieces</H3>
             <p>A chunk should make sense when you read it alone. If you can’t tell what it’s about, the search can’t either.</p>
             <Rows items={[
@@ -285,7 +302,7 @@ export default function AiGuide() {
             </StartWith>
           </Section>
 
-          <Section id="retrieval" title="Retrieval optimisation" line="Before you pay for a bigger model, check what your search is sending it.">
+          <Section id="retrieval" side={['mascot-laptop', 5, 'finding the right 5 chunks']} title="Retrieval optimisation" line="Before you pay for a bigger model, check what your search is sending it.">
             <p>Take five questions your app got wrong and read the chunks it found. If the answer isn’t in those chunks, the model never had a chance. Improve the search in this order, and stop when it’s good enough.</p>
             <ol className="!mt-8 space-y-7">
               {[
@@ -296,9 +313,9 @@ export default function AiGuide() {
                 ['Rerank the results', 'Fetch around 20 chunks quickly, let a more careful model sort them, then send only the best 5.'],
                 ['Rewrite the question', 'In a chat, “what about for students?” means nothing alone. Turn it into “what is the student discount?” before you search.'],
               ].map(([t, d], i) => (
-                <li key={t} className="grid grid-cols-[2rem_1fr] gap-2">
-                  <span aria-hidden className="font-display text-xl font-800 leading-snug text-accent">{i + 1}</span>
-                  <div><p className="font-display text-xl font-700 leading-snug text-ink">{t}</p><p className="mt-1">{d}</p></div>
+                <li key={t} className="grid grid-cols-[2.75rem_1fr] gap-3">
+                  <span aria-hidden className={`grid h-10 w-10 place-items-center rounded-full bg-accent font-play text-lg font-800 text-black ${i % 2 ? 'rotate-6' : '-rotate-6'}`}>{i + 1}</span>
+                  <div><p className="pt-1.5 font-play text-xl font-700 leading-snug text-ink">{t}</p><p className="mt-1">{d}</p></div>
                 </li>
               ))}
             </ol>
@@ -306,7 +323,7 @@ export default function AiGuide() {
             <StartWith><p>Send the top 5 chunks. Change one thing at a time and measure after every change, or you won’t know what helped.</p></StartWith>
           </Section>
 
-          <Section id="evaluation" title="Evaluation" line="“It looked fine when I tried it” is not a test.">
+          <Section id="evaluation" side={['cat-brain', -3, 'this is why we test']} title="Evaluation" line="“It looked fine when I tried it” is not a test.">
             <p>AI apps can break quietly. You improve one answer, and three others get worse. Evaluation is how you notice.</p>
             <H3>Make a small test set</H3>
             <p>Write 20 to 30 real questions in a sheet, each with the correct answer and the file it comes from. Mix them up:</p>
@@ -327,16 +344,19 @@ export default function AiGuide() {
             <StartWith><p>Run the same test set every time you change a prompt, model or chunk size. When a real user gets a bad answer, add that question to the set.</p></StartWith>
           </Section>
 
-          <Section id="real-world" title="Real-world implementation" line="Making it work is step one. Making it reliable is engineering.">
+          <Section id="real-world" side={['cat-ok', 4, 'the demo, meeting real users']} title="Real-world implementation" line="Making it work is step one. Making it reliable is engineering.">
             <H3>Choose the simplest thing that works</H3>
             <Rows items={[
               ['One model call', 'Summarise, sort, rewrite or pull details out of text. Try this first.'],
               ['A fixed workflow', 'You already know the steps, like read email, find order, draft reply. Easy to test and fix.'],
               ['An agent', 'The steps are different every time and the AI has to decide. More powerful, but slower, costlier and harder to test.'],
             ]} />
-            <p>If you can draw the steps on paper, you probably need a workflow, not an agent.</p>
+            <div className="flex items-center gap-5 pt-3">
+              <Sticker name="propose" rot={-3} className="w-28 shrink-0 sm:w-40" />
+              <p><Mark>If you can draw the steps on paper, you probably need a workflow, not an agent.</Mark></p>
+            </div>
             <H3>Before real people use it</H3>
-            <ul className="space-y-4">
+            <ul className="grid gap-3 sm:grid-cols-2">
               {[
                 ['Keys stay secret', 'API keys live on your server, never in the website’s code or on GitHub.'],
                 ['People only see their own data', 'Check permissions in the search itself. Don’t ask the prompt to keep secrets.'],
@@ -347,9 +367,9 @@ export default function AiGuide() {
                 ['Sources are shown', 'Link the file behind each answer so people can check it.'],
                 ['There’s a way out', 'Let users report a bad answer or reach a human.'],
               ].map(([t, d]) => (
-                <li key={t} className="flex gap-3.5">
+                <li key={t} className="flex gap-3.5 rounded-2xl border border-line bg-graphite p-4 text-[15px] leading-relaxed sm:p-5">
                   <span aria-hidden className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-black"><Check size={15} strokeWidth={3} /></span>
-                  <span><B>{t}.</B> {d}</span>
+                  <span><span className="block font-play text-lg font-700 leading-snug text-ink">{t}</span><span className="mt-1 block">{d}</span></span>
                 </li>
               ))}
             </ul>
@@ -366,12 +386,12 @@ export default function AiGuide() {
             </div>
           </Section>
 
-          <Section id="setup" title="Build one yourself" line="A small RAG app that answers from your own files. One Python file, about 30 minutes.">
+          <Section id="setup" side={['mascot-coffee', -5, 'you, in 30 minutes']} title="Build one yourself" line="A small RAG app that answers from your own files. One Python file, about 30 minutes.">
             <p>You don’t need to be an expert. If you can open a terminal and copy a command, you can do this.</p>
             <ol className="!mt-10 space-y-12">
               {setup.map((s, i) => (
                 <li key={s.title}>
-                  <h3 className="font-display text-xl font-700 leading-tight text-ink sm:text-2xl"><span className="text-accent">Step {i + 1}.</span> {s.title}</h3>
+                  <h3 className="font-play text-2xl font-700 leading-tight tracking-[-0.02em] text-ink sm:text-3xl"><span className="mb-2 block w-fit -rotate-2 rounded-md bg-accent px-2.5 py-1 font-hand text-2xl leading-none tracking-normal text-black">step {i + 1}</span>{s.title}</h3>
                   <div className="mt-4 space-y-4">{s.body}</div>
                   {s.code && (
                     <div className="mt-5 overflow-hidden rounded-2xl border border-accent/60 bg-graphite">
@@ -393,13 +413,21 @@ export default function AiGuide() {
             ]} />
           </Section>
 
-          <Section id="words" title="Every term, explained" line="Save this part. You’ll see these words everywhere.">
-            <Rows items={words} />
+          <Section id="words" side={['jiya-think', 0, 'wait, what’s a token?']} title="Every term, explained" line="Save this part. You’ll see these words everywhere.">
+            <dl className="grid gap-3 sm:grid-cols-2">
+              {words.map(([k, v], i) => (
+                <div key={k} className={`rounded-2xl p-5 ${i % 5 === 0 ? 'bg-ink text-black' : 'border border-line bg-graphite'}`}>
+                  <dt className={`font-play text-xl font-700 leading-tight ${i % 5 === 0 ? '' : 'text-accent'}`}>{k}</dt>
+                  <dd className={`mt-1.5 text-[15px] leading-relaxed ${i % 5 === 0 ? 'text-black/80' : ''}`}>{v}</dd>
+                </div>
+              ))}
+            </dl>
           </Section>
         </div>
 
-        <FadeUp className="mt-10 rounded-2xl bg-accent p-7 text-black sm:p-11">
-          <h2 className="font-display text-3xl font-900 uppercase leading-[0.95] tracking-[-0.03em] sm:text-5xl">Want one built for your business?</h2>
+        <FadeUp className="relative mt-24 rounded-3xl bg-accent p-7 text-black sm:p-11 md:pr-72">
+          <img src="/stickers/jiya-flower.webp" alt="" aria-hidden width="460" height="817" loading="lazy" className="absolute bottom-0 right-8 hidden h-[calc(100%+5rem)] w-64 object-cover object-top md:block" />
+          <h2 className="font-play text-4xl font-800 leading-[0.98] tracking-[-0.04em] sm:text-6xl">Want one built for your business?</h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-black/80 sm:text-lg">I build AI agents, chatbots and automations for clients. Tell me what you have in mind and we’ll work out the simplest version that does the job.</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a href={MEETING} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-3 font-display text-sm font-700 uppercase tracking-[0.04em] text-ink transition-transform hover:-translate-y-0.5">Book a 15-minute call <ArrowUpRight size={17} /></a>

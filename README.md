@@ -18,6 +18,7 @@ Fully static — no database, no environment variables. All content lives in the
 `/` home · `/project/:id` project detail · `/journey/:id` experience detail · `/reel/outreach-setup` client outreach guide for the Instagram DM link
 (prompt text: `src/data/outreach-prompt.txt`) · `/posts/ai-applications` AI Engineering Guide, short link `/ai-guide`
 (starter code: `src/data/rag-starter.txt`). Link previews for both guides: `GUIDES` in `vite.config.js`.
+Playful pieces for both guides (stickers, notes, fonts): `src/components/Playful.jsx`, images in `public/stickers/`.
 
 ## Run it
 ```bash
