@@ -1,4 +1,7 @@
 {
-  "redirects": [{ "source": "/ai", "destination": "/reel/outreach-setup", "permanent": false }],
+  "redirects": [
+    { "source": "/ai", "destination": "/reel/outreach-setup", "permanent": false },
+    { "source": "/ai-guide", "destination": "/posts/ai-applications", "permanent": false }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Check, Copy } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
+import CopyButton from '../components/CopyButton'
 import { FadeUp, MaskHeading } from '../components/Motion'
 import { profile } from '../lib/data'
 import prompt from '../data/outreach-prompt.txt?raw'
@@ -13,44 +14,6 @@ const TEXT = prompt.trim()
 const PREVIEW = TEXT.split('\n\n').slice(0, 2) // opening paragraphs only, so the box never grows with the prompt
 const MEETING = 'https://cal.com/jiya-gandhi-onxzsn/15min'
 const INSTAGRAM = 'https://www.instagram.com/jiya.codes'
-
-// Instagram's in-app browser can block the clipboard API, so fall back to the older copy command.
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text)
-    return true
-  } catch { /* try the fallback */ }
-  const el = document.createElement('textarea')
-  el.value = text
-  el.readOnly = true
-  el.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'
-  document.body.appendChild(el)
-  el.focus({ preventScroll: true })
-  el.setSelectionRange(0, text.length)
-  let ok = false
-  try { ok = document.execCommand('copy') } catch { /* reported below */ }
-  el.remove()
-  return ok
-}
-
-function CopyButton({ onResult, className = '' }) {
-  const [done, setDone] = useState(false)
-  const timer = useRef(0)
-  useEffect(() => () => clearTimeout(timer.current), [])
-  const copy = async () => {
-    const ok = await copyText(TEXT)
-    onResult(ok)
-    setDone(ok)
-    clearTimeout(timer.current)
-    timer.current = setTimeout(() => setDone(false), 2500)
-  }
-  return (
-    <button type="button" onClick={copy} className={`btn-primary justify-center ${className}`}>
-      {done ? <Check size={17} strokeWidth={2.5} /> : <Copy size={17} strokeWidth={2.5} />}
-      <span aria-live="polite">{done ? 'Copied' : 'Copy prompt'}</span>
-    </button>
-  )
-}
 
 // Short silent loop from the reel, so people can see they landed on the right page.
 function ReelPreview() {
@@ -196,7 +159,7 @@ export default function OutreachGuide() {
         <section id="prompt" aria-label="The prompt" className="mt-10 overflow-hidden rounded-2xl border border-accent/60 bg-graphite">
           <div className="flex items-center justify-between gap-4 border-b border-line py-3 pl-5 pr-3 sm:py-4 sm:pl-7 sm:pr-5">
             <h2 className="font-display text-lg font-700 leading-tight text-ink sm:text-xl">The prompt</h2>
-            <CopyButton onResult={onResult} className="shrink-0" />
+            <CopyButton text={TEXT} label="Copy prompt" onResult={onResult} className="shrink-0" />
           </div>
           <div className="space-y-4 p-5 font-mono text-[15px] leading-relaxed text-ink sm:p-7 sm:text-base">
             <p>{PREVIEW[0]}</p>
@@ -225,7 +188,7 @@ export default function OutreachGuide() {
                 <div className="min-w-0">
                   <h3 className="h-card text-2xl sm:text-3xl">{s.title}</h3>
                   <div className="mt-4 max-w-2xl space-y-3 text-base leading-relaxed text-ink/75 sm:text-[17px]">{s.body}</div>
-                  {i === 2 && <CopyButton onResult={onResult} className="mt-6" />}
+                  {i === 2 && <CopyButton text={TEXT} label="Copy prompt" onResult={onResult} className="mt-6" />}
                 </div>
               </li>
             ))}
