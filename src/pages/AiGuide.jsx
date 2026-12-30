@@ -31,15 +31,12 @@ const B = ({ children }) => <strong className="font-600 text-ink">{children}</st
 const Code = ({ children }) => <code className="rounded bg-ink/10 px-1.5 py-0.5 font-mono text-[0.88em] text-ink">{children}</code>
 const H3 = ({ children }) => <h3 className="!mt-12 font-display text-xl font-700 leading-tight tracking-[-0.01em] text-ink sm:text-2xl">{children}</h3>
 
-function Section({ id, n, title, line, children }) {
+function Section({ id, title, line, children }) {
   return (
-    <section id={id} className="grid gap-5 border-t border-line py-14 md:grid-cols-[6rem_minmax(0,1fr)] md:gap-8 md:py-20">
-      <span aria-hidden className="font-display text-5xl font-900 leading-none tracking-[-0.04em] text-accent md:text-6xl">{n}</span>
-      <div className="min-w-0">
-        <h2 className="h-card text-[2rem] sm:text-5xl">{title}</h2>
-        <p className="mt-5 max-w-2xl font-display text-xl font-600 leading-snug text-ink sm:text-2xl">{line}</p>
-        <div className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-ink/75 sm:text-[17px]">{children}</div>
-      </div>
+    <section id={id} className="border-t border-line py-14 md:py-20">
+      <h2 className="h-card text-[2rem] sm:text-5xl">{title}</h2>
+      <p className="mt-5 max-w-3xl font-display text-xl font-600 leading-snug text-ink sm:text-2xl">{line}</p>
+      <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-ink/75 sm:text-[17px]">{children}</div>
     </section>
   )
 }
@@ -211,18 +208,16 @@ export default function AiGuide() {
         <nav aria-label="In this guide" className="mt-12 rounded-2xl border border-line bg-graphite p-5 sm:p-7">
           <p className="font-display text-lg font-700 text-ink">In this guide</p>
           <ol className="mt-3 grid gap-x-10 sm:grid-cols-2">
-            {contents.map(([id, name], i) => (
+            {contents.map(([id, name]) => (
               <li key={id}>
-                <a href={`#${id}`} className="group flex items-baseline gap-3 py-2.5 text-ink/85 transition-colors hover:text-accent">
-                  <span aria-hidden className="w-4 font-display font-800 text-accent">{i + 1}</span>{name}
-                </a>
+                <a href={`#${id}`} className="block py-2.5 text-ink/85 transition-colors hover:text-accent">{name}</a>
               </li>
             ))}
           </ol>
         </nav>
 
         <div className="mt-16 sm:mt-24">
-          <Section id="big-picture" n={1} title="The big picture" line="An AI model is good with words, but it doesn’t know your business. Your job is to hand it the right information at the right moment.">
+          <Section id="big-picture" title="The big picture" line="An AI model is good with words, but it doesn’t know your business. Your job is to hand it the right information at the right moment.">
             <p>Ask a model about your refund policy and it can’t know the answer. It has never seen your policy. Often it won’t say so either. It will write something that sounds right.</p>
             <p>That’s why better prompts only take you so far. A useful AI application has four parts working together:</p>
             <Rows items={[
@@ -234,7 +229,7 @@ export default function AiGuide() {
             <p>Most tutorials only cover the third one. The rest of this guide is about the other three.</p>
           </Section>
 
-          <Section id="rag" n={2} title="RAG architecture" line="RAG is an open-book exam. The model looks things up first, then answers.">
+          <Section id="rag" title="RAG architecture" line="RAG is an open-book exam. The model looks things up first, then answers.">
             <p>RAG stands for <B>retrieval-augmented generation</B>. Retrieval means finding the right text. Generation means writing the answer. It runs in two stages.</p>
             <Flow label="Stage 1: prepare your files, and repeat when they change" steps={[
               ['Files', 'PDFs, pages, notes'], ['Chunks', 'Cut into small pieces'], ['Embeddings', 'Turned into numbers'], ['Database', 'Saved for searching'],
@@ -252,7 +247,7 @@ export default function AiGuide() {
             <StartWith><p>One type of document, one kind of user and one simple search. Get that working before you add anything clever.</p></StartWith>
           </Section>
 
-          <Section id="chunking" n={3} title="Chunking and embeddings" line="Chunking decides what can be found. Embeddings decide how it’s found.">
+          <Section id="chunking" title="Chunking and embeddings" line="Chunking decides what can be found. Embeddings decide how it’s found.">
             <H3>Chunking: cutting files into pieces</H3>
             <p>A chunk should make sense when you read it alone. If you can’t tell what it’s about, the search can’t either.</p>
             <Rows items={[
@@ -290,7 +285,7 @@ export default function AiGuide() {
             </StartWith>
           </Section>
 
-          <Section id="retrieval" n={4} title="Retrieval optimisation" line="Before you pay for a bigger model, check what your search is sending it.">
+          <Section id="retrieval" title="Retrieval optimisation" line="Before you pay for a bigger model, check what your search is sending it.">
             <p>Take five questions your app got wrong and read the chunks it found. If the answer isn’t in those chunks, the model never had a chance. Improve the search in this order, and stop when it’s good enough.</p>
             <ol className="!mt-8 space-y-7">
               {[
@@ -311,7 +306,7 @@ export default function AiGuide() {
             <StartWith><p>Send the top 5 chunks. Change one thing at a time and measure after every change, or you won’t know what helped.</p></StartWith>
           </Section>
 
-          <Section id="evaluation" n={5} title="Evaluation" line="“It looked fine when I tried it” is not a test.">
+          <Section id="evaluation" title="Evaluation" line="“It looked fine when I tried it” is not a test.">
             <p>AI apps can break quietly. You improve one answer, and three others get worse. Evaluation is how you notice.</p>
             <H3>Make a small test set</H3>
             <p>Write 20 to 30 real questions in a sheet, each with the correct answer and the file it comes from. Mix them up:</p>
@@ -332,7 +327,7 @@ export default function AiGuide() {
             <StartWith><p>Run the same test set every time you change a prompt, model or chunk size. When a real user gets a bad answer, add that question to the set.</p></StartWith>
           </Section>
 
-          <Section id="real-world" n={6} title="Real-world implementation" line="Making it work is step one. Making it reliable is engineering.">
+          <Section id="real-world" title="Real-world implementation" line="Making it work is step one. Making it reliable is engineering.">
             <H3>Choose the simplest thing that works</H3>
             <Rows items={[
               ['One model call', 'Summarise, sort, rewrite or pull details out of text. Try this first.'],
@@ -371,7 +366,7 @@ export default function AiGuide() {
             </div>
           </Section>
 
-          <Section id="setup" n={7} title="Build one yourself" line="A small RAG app that answers from your own files. One Python file, about 30 minutes.">
+          <Section id="setup" title="Build one yourself" line="A small RAG app that answers from your own files. One Python file, about 30 minutes.">
             <p>You don’t need to be an expert. If you can open a terminal and copy a command, you can do this.</p>
             <ol className="!mt-10 space-y-12">
               {setup.map((s, i) => (
@@ -394,11 +389,11 @@ export default function AiGuide() {
             <Bullets items={[
               <>Its embedding model is small, free and runs on your computer. It works best in <B>English</B> and only reads about 256 tokens per chunk, which is why the chunks here are short.</>,
               <>It reads text files only. For PDFs, copy the text out first or add a PDF reader.</>,
-              <>It’s for learning. Go through the checklist in part 6 before you put it in front of real users.</>,
+              <>It’s for learning. Go through the <a href="#real-world" className="font-600 text-ink underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent">launch checklist</a> before you put it in front of real users.</>,
             ]} />
           </Section>
 
-          <Section id="words" n={8} title="Every term, explained" line="Save this part. You’ll see these words everywhere.">
+          <Section id="words" title="Every term, explained" line="Save this part. You’ll see these words everywhere.">
             <Rows items={words} />
           </Section>
         </div>
